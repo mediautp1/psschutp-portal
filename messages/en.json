@@ -1,0 +1,17 @@
+{
+  "Common": {
+    "clubName": "Persatuan Seni Silat Cekak Hanafi",
+    "clubShort": "PSSCHUTP",
+    "university": "Universiti Teknologi PETRONAS",
+    "appName": "PSSCHUTP Portal"
+  },
+  "Home": {
+    "hello": "Hello PSSCHUTP",
+    "tagline": "The members' portal is being built. See you at the gelanggang!",
+    "today": "Today: {date}"
+  },
+  "Language": {
+    "label": "Language",
+    "switchTo": "Bahasa Melayu"
+  }
+}
