@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="PSSCH">
+  <!-- Placeholder logo. Replace this file with the real club logo (keep the name logo.svg). -->
+  <circle cx="64" cy="64" r="64" fill="#7A1F2B"/>
+  <circle cx="64" cy="64" r="56" fill="none" stroke="#C9A227" stroke-width="2"/>
+  <text x="64" y="64" text-anchor="middle" dominant-baseline="central"
+        font-family="Inter, Arial, Helvetica, sans-serif" font-size="26" font-weight="600"
+        letter-spacing="1" fill="#FFFFFF">PSSCH</text>
+</svg>
