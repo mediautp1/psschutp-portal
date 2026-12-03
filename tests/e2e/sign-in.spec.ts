@@ -11,6 +11,9 @@ test("signed-out visitors are sent to the sign-in page", async ({ page }) => {
     "/attendance/scan?c=abc",
     "/points",
     "/admin/sessions",
+    "/club?tab=directory",
+    "/admin/posts/new",
+    "/posts/00000000-0000-4000-8000-000000000000",
   ]) {
     await page.goto(path);
     await expect(page).toHaveURL(/\/sign-in$/);
@@ -35,4 +38,24 @@ test("Continue with Google goes to Google's sign-in", async ({ page }) => {
   await page.getByRole("button", { name: "Teruskan dengan Google" }).click();
   await page.waitForURL(/accounts\.google\.com/);
   expect(page.url()).toContain("accounts.google.com");
+});
+
+test("the install manifest, app icon and service worker load without signing in", async ({
+  request,
+}) => {
+  const manifest = await request.get("/manifest.webmanifest");
+  expect(manifest.ok()).toBe(true);
+  expect((await manifest.json()).short_name).toBe("PSSCHUTP");
+  const icon = await request.get("/pwa-icon/192");
+  expect(icon.headers()["content-type"]).toBe("image/png");
+  const sw = await request.get("/sw.js");
+  expect(sw.headers()["cache-control"]).toContain("no-store");
+});
+
+test("push dispatch refuses requests without the shared secret", async ({ request }) => {
+  expect((await request.post("/api/push/dispatch")).status()).toBe(401);
+  const wrong = await request.post("/api/push/dispatch", {
+    headers: { Authorization: "Bearer wrong" },
+  });
+  expect(wrong.status()).toBe(401);
 });

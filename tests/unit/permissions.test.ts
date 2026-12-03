@@ -83,9 +83,10 @@ describe("canRunSessions (strict spec, mirrors public.can_run_sessions)", () => 
     expect(canRunSessions(null)).toBe(false);
   });
 
-  it("shows the Admin section to session runners and exco_admin", () => {
+  it("shows the Admin section to session runners and exco (posts)", () => {
     expect(can.seeAdmin("trainer")).toBe(true);
-    expect(can.seeAdmin("exco")).toBe(false);
+    expect(can.seeAdmin("exco")).toBe(true);
+    expect(can.seeAdmin("member")).toBe(false);
     expect(can.seeAdmin("exco_admin")).toBe(true);
   });
 });
