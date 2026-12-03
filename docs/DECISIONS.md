@@ -279,3 +279,63 @@ entry in that list.
 Like Vitest (D-020), `next dev` misbehaves when started from a lower-case `c:\…` path:
 pages kept reloading in a loop. Start it from a terminal whose path begins with `C:\`
 (e.g. PowerShell `Set-Location C:\Users\…\psschutp-portal; npm run dev`).
+
+## D-036 Programs and Project Directors (2026-12-06)
+
+- Exco create a program and pick its Project Director. A trigger keeps a
+  "prog_director" row for the director in the contributor list.
+- The director (even a plain member) or any exco adds contributors, chooses each
+  person's program role and effort, and submits. Submitting locks the list.
+- Program statuses: active (being prepared) → submitted → approved, or sent back to
+  active with a note, or rejected (final).
+- Points per person = role points + effort (below = −2, met = 0, exceeded = +3 with
+  the seeded rules), computed by the database on approval; the screen shows the same
+  numbers live (`lib/points.ts`, unit-tested).
+
+## D-037 The director doesn't rate themselves (2026-12-06)
+
+Chosen by the club: the director's own row starts at "met" and only the approving
+exco_admin can change its effort (`review_set_effort`). Nobody approves a program
+they directed or submitted (`cannot_approve_own`).
+
+## D-038 Performances (2026-12-06)
+
+Trainers and above (the spec's "trainer ✓, exco ✓") record a performance, its
+participants (lead / performer / reserve / crew) and photos, and submit it. Photos
+can still be added after approval. Members only see approved performances (Club →
+Performances).
+
+## D-039 Placing bonus (2026-12-06)
+
+1st/2nd/3rd place adds the placing bonus to the lead and performers only (not
+reserve or crew), as a separate "bonus" ledger entry, once per participant (one row
+per participant per performance).
+
+## D-040 Reversing an approval (2026-12-06)
+
+Chosen by the club: super_admin can reverse an approved program or performance. All
+its points are taken back with correction entries (the ledger is never edited) and it
+returns to "active" so it can be fixed and submitted again; the reason is kept.
+
+## D-041 Leaderboard (2026-12-06)
+
+`leaderboard()` ranks active members (not advisors) by points this term or all time,
+optionally for one year of study, with equal points sharing a rank. Members who opt
+out are listed as "Ahli" without name, photo or id; you always see your own row (within
+the chosen year). Top 3 are highlighted in gold.
+
+## D-042 Points statement and public verification (2026-12-06)
+
+Each statement PDF download is recorded in `points_statements` with a snapshot of the
+totals and the current Setiausaha's name. Its QR code links to `/verify/<id>`, which
+anyone can open (chosen by the club) and which shows only name, term, totals, number of
+entries, signer and date. The PDF uses the built-in Helvetica font (no font download).
+
+## D-043 CSV exports and approval notifications (2026-12-06)
+
+- `/api/export/<name>` (members, attendance, sessions, points, programs, performances)
+  uses the member's own session, so RLS still limits rows. Files have a UTF-8 BOM for
+  Excel, and cells that look like formulas are made safe.
+- Approving a program or performance queues a push notification for each person
+  ("+N mata"), sent by the same dispatcher as announcements.
+- Project Directors can post announcements to their own program's members.
