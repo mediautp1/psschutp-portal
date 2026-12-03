@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { ChevronRight, MessageCircle, Plus } from "lucide-react";
+import { ChevronRight, Download, MessageCircle, Plus } from "lucide-react";
 import { getFormatter, getTranslations } from "next-intl/server";
 import { FormDialog } from "@/components/admin/form-dialog";
 import { StatusChip } from "@/components/attendance/status-chip";
@@ -63,56 +63,71 @@ export default async function SessionsAdminPage({ searchParams }: PageProps<"/ad
         title={t("title")}
         description={t("description")}
         action={
-          <FormDialog
-            trigger={
-              <Button>
-                <Plus aria-hidden />
-                <span className="sr-only sm:not-sr-only">{t("extra")}</span>
-              </Button>
-            }
-            title={t("extra")}
-            description={t("extraHint")}
-            submitLabel={t("create")}
-            success={t("created")}
-            action={createExtraSession}
-          >
-            <div className="flex flex-col gap-2">
-              <Label htmlFor="date">{t("date")}</Label>
-              <Input id="date" name="date" type="date" required />
-            </div>
-            <div className="grid grid-cols-2 gap-4">
+          <div className="flex gap-2">
+            <Button
+              asChild
+              variant="outline"
+              size="icon"
+              aria-label={t(view === "members" ? "exportAttendance" : "exportSessions")}
+            >
+              <a
+                href={view === "members" ? "/api/export/attendance" : "/api/export/sessions"}
+                download
+              >
+                <Download aria-hidden />
+              </a>
+            </Button>
+            <FormDialog
+              trigger={
+                <Button>
+                  <Plus aria-hidden />
+                  <span className="sr-only sm:not-sr-only">{t("extra")}</span>
+                </Button>
+              }
+              title={t("extra")}
+              description={t("extraHint")}
+              submitLabel={t("create")}
+              success={t("created")}
+              action={createExtraSession}
+            >
               <div className="flex flex-col gap-2">
-                <Label htmlFor="start_time">{t("start")}</Label>
-                <Input
-                  id="start_time"
-                  name="start_time"
-                  type="time"
-                  required
-                  defaultValue={settings?.class_start_time.slice(0, 5)}
-                />
+                <Label htmlFor="date">{t("date")}</Label>
+                <Input id="date" name="date" type="date" required />
+              </div>
+              <div className="grid grid-cols-2 gap-4">
+                <div className="flex flex-col gap-2">
+                  <Label htmlFor="start_time">{t("start")}</Label>
+                  <Input
+                    id="start_time"
+                    name="start_time"
+                    type="time"
+                    required
+                    defaultValue={settings?.class_start_time.slice(0, 5)}
+                  />
+                </div>
+                <div className="flex flex-col gap-2">
+                  <Label htmlFor="end_time">{t("end")}</Label>
+                  <Input
+                    id="end_time"
+                    name="end_time"
+                    type="time"
+                    required
+                    defaultValue={settings?.class_end_time.slice(0, 5)}
+                  />
+                </div>
               </div>
               <div className="flex flex-col gap-2">
-                <Label htmlFor="end_time">{t("end")}</Label>
+                <Label htmlFor="venue">{t("venue")}</Label>
                 <Input
-                  id="end_time"
-                  name="end_time"
-                  type="time"
+                  id="venue"
+                  name="venue"
                   required
-                  defaultValue={settings?.class_end_time.slice(0, 5)}
+                  maxLength={120}
+                  defaultValue={settings?.default_venue}
                 />
               </div>
-            </div>
-            <div className="flex flex-col gap-2">
-              <Label htmlFor="venue">{t("venue")}</Label>
-              <Input
-                id="venue"
-                name="venue"
-                required
-                maxLength={120}
-                defaultValue={settings?.default_venue}
-              />
-            </div>
-          </FormDialog>
+            </FormDialog>
+          </div>
         }
       />
 

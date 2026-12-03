@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Check, ChevronRight, Search, X } from "lucide-react";
+import { Check, ChevronRight, Download, Search, X } from "lucide-react";
 import { getFormatter, getTranslations } from "next-intl/server";
 import { ActionButton } from "@/components/admin/action-button";
 import { MemberAvatar } from "@/components/member-avatar";
 import { PageHeader } from "@/components/page-header";
+import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { photoUrls } from "@/lib/avatars";
@@ -59,7 +60,24 @@ export default async function MembersAdminPage({ searchParams }: PageProps<"/adm
 
   return (
     <>
-      <PageHeader title={t("title")} description={t("description")} />
+      <PageHeader
+        title={t("title")}
+        description={t("description")}
+        action={
+          <div className="flex gap-2">
+            <Button asChild variant="outline" size="icon" aria-label={t("exportMembers")}>
+              <a href="/api/export/members" download>
+                <Download aria-hidden />
+              </a>
+            </Button>
+            <Button asChild variant="outline" size="icon" aria-label={t("exportPoints")}>
+              <a href="/api/export/points" download>
+                <Download aria-hidden className="text-gold" />
+              </a>
+            </Button>
+          </div>
+        }
+      />
 
       {/* Status tabs (links, so they work without JavaScript and can be bookmarked) */}
       <nav
