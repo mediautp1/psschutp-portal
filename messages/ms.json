@@ -95,7 +95,11 @@
     "session_not_editable": "Sesi yang sudah tamat tidak boleh diubah.",
     "session_not_found_or_cancelled": "Sesi tidak dijumpai atau sudah dibatalkan.",
     "reason_required": "Sila nyatakan sebab.",
-    "past_date": "Tarikh sudah berlalu."
+    "past_date": "Tarikh sudah berlalu.",
+    "commentLength": "Komen mesti antara 1 hingga 1,000 aksara.",
+    "tooManyPhotos": "Maksimum 10 gambar bagi setiap pengumuman.",
+    "scheduleInPast": "Pilih masa terbit yang akan datang.",
+    "postEmpty": "Tulis sesuatu dahulu."
   },
   "Nav": {
     "main": "Navigasi utama",
@@ -109,16 +113,14 @@
     "titles": "Jawatan",
     "terms": "Sesi",
     "skip": "Langkau ke kandungan",
-    "sessions": "Sesi kelas"
+    "sessions": "Sesi kelas",
+    "posts": "Pengumuman"
   },
   "Home": {
     "welcome": "Selamat datang, {name}",
     "feedTitle": "Pengumuman",
-    "feedSoon": "Pengumuman kelab akan dipaparkan di sini tidak lama lagi."
-  },
-  "Soon": {
-    "title": "Akan datang",
-    "club": "Carta organisasi, direktori ahli, kalendar dan dokumen kelab akan dipaparkan di sini."
+    "newPost": "Pengumuman baharu",
+    "feedEmpty": "Belum ada pengumuman. Semak semula nanti!"
   },
   "Profile": {
     "edit": "Kemas kini profil",
@@ -369,5 +371,138 @@
     "newer": "Lebih baharu",
     "older": "Lebih lama",
     "pageOf": "Halaman {page} / {pages}"
+  },
+  "PostCategory": {
+    "latihan": "Latihan",
+    "program": "Program",
+    "persembahan": "Persembahan",
+    "makluman": "Makluman",
+    "pencapaian": "Pencapaian"
+  },
+  "Feed": {
+    "openPhoto": "Buka gambar {n} daripada {total}",
+    "photoOf": "Gambar {n} daripada {total}",
+    "closePhoto": "Tutup",
+    "previous": "Sebelumnya",
+    "next": "Seterusnya",
+    "reaction": {
+      "like": "Suka",
+      "love": "Sayang",
+      "salute": "Tabik",
+      "fire": "Hebat"
+    },
+    "comments": "{count} komen",
+    "club": "PSSCHUTP",
+    "edit": "Sunting pengumuman",
+    "pinned": "Disematkan",
+    "audience": {
+      "exco": "Exco sahaja",
+      "program": "Ahli program"
+    },
+    "loadMore": "Lagi",
+    "end": "Itu sahaja buat masa ini.",
+    "post": "Pengumuman",
+    "back": "Kembali ke Utama",
+    "member": "Ahli",
+    "noComments": "Belum ada komen. Jadilah yang pertama!",
+    "hiddenComment": "Komen ini disembunyikan",
+    "commentShown": "Komen dipaparkan semula",
+    "commentHidden": "Komen disembunyikan",
+    "showComment": "Papar komen",
+    "hideComment": "Sembunyikan komen",
+    "writeComment": "Tulis komen…",
+    "send": "Hantar"
+  },
+  "Composer": {
+    "newTitle": "Pengumuman baharu",
+    "editTitle": "Sunting pengumuman",
+    "text": "Teks",
+    "write": "Tulis",
+    "preview": "Pratonton",
+    "nothing": "(kosong)",
+    "placeholder": "Apa yang ingin dimaklumkan kepada ahli?",
+    "markdownHint": "**tebal**, *condong*, - senarai, [pautan](https://…)",
+    "photos": "Gambar ({count}/{max})",
+    "removePhoto": "Buang gambar {n}",
+    "moveLeft": "Alih gambar {n} ke kiri",
+    "moveRight": "Alih gambar {n} ke kanan",
+    "addPhotos": "Tambah",
+    "photoHint": "Gambar dikecilkan secara automatik sebelum dimuat naik.",
+    "category": "Kategori",
+    "audience": "Siapa boleh lihat",
+    "audienceAll": "Semua ahli",
+    "audienceExco": "Exco sahaja",
+    "pin": "Sematkan di atas",
+    "pinHint": "Pengumuman yang disematkan sentiasa dipaparkan dahulu.",
+    "schedule": "Jadualkan (pilihan)",
+    "scheduleHint": "Waktu Malaysia. Kosongkan untuk terbit sekarang.",
+    "saveDraft": "Simpan draf",
+    "scheduleButton": "Jadualkan",
+    "saveChanges": "Simpan perubahan",
+    "publish": "Terbitkan",
+    "done": {
+      "draft": "Draf disimpan",
+      "publish": "Pengumuman diterbitkan",
+      "schedule": "Pengumuman dijadualkan"
+    },
+    "hide": "Sembunyikan daripada ahli",
+    "unhide": "Papar semula",
+    "hidden": "Pengumuman disembunyikan",
+    "unhidden": "Pengumuman dipaparkan semula",
+    "isHidden": "Pengumuman ini sedang disembunyikan daripada ahli.",
+    "delete": "Padam",
+    "deleted": "Pengumuman dipadam",
+    "deleteTitle": "Padam pengumuman ini?",
+    "deleteBody": "Teks, gambar, reaksi dan komennya akan dipadam selama-lamanya."
+  },
+  "PostsAdmin": {
+    "title": "Pengumuman",
+    "description": "Pengumuman anda (exco admin: semua pengumuman).",
+    "new": "Baharu",
+    "filter": "Tapis mengikut status",
+    "tab": {
+      "published": "Diterbitkan",
+      "scheduled": "Dijadualkan",
+      "draft": "Draf"
+    },
+    "empty": "Tiada pengumuman.",
+    "excoOnly": "Exco sahaja",
+    "pinned": "Disematkan",
+    "hidden": "Disembunyikan",
+    "publishesAt": "Terbit {date}"
+  },
+  "Club": {
+    "title": "Kelab",
+    "sections": "Bahagian",
+    "tab": {
+      "org": "Carta organisasi",
+      "directory": "Direktori ahli"
+    },
+    "noTerm": "Belum ada sesi.",
+    "noTitles": "Belum ada jawatan untuk sesi ini.",
+    "term": "Sesi",
+    "below": "Di bawah",
+    "whatsapp": "WhatsApp",
+    "call": "Telefon",
+    "email": "E-mel",
+    "search": "Cari nama atau program",
+    "count": "{count} ahli aktif",
+    "noMembers": "Tiada ahli dijumpai.",
+    "year": "Tahun {year}"
+  },
+  "Pwa": {
+    "title": "Notifikasi & aplikasi",
+    "onBody": "Notifikasi pengumuman dihidupkan pada peranti ini.",
+    "offBody": "Terima notifikasi apabila ada pengumuman baharu.",
+    "turnOn": "Hidupkan",
+    "turnOff": "Matikan",
+    "turnedOn": "Notifikasi dihidupkan",
+    "turnedOff": "Notifikasi dimatikan",
+    "failed": "Notifikasi tidak dapat dihidupkan. Cuba lagi.",
+    "denied": "Notifikasi disekat dalam tetapan pelayar. Benarkan notifikasi untuk laman ini, kemudian muat semula.",
+    "unsupported": "Pelayar ini tidak menyokong notifikasi.",
+    "iosNeedsInstall": "Di iPhone, tambah portal ke Skrin Utama dahulu (Kongsi → Tambah ke Skrin Utama), kemudian buka dari ikon untuk menghidupkan notifikasi.",
+    "install": "Pasang aplikasi",
+    "installHint": "Pasang portal di skrin utama: buka menu pelayar dan pilih \"Tambah ke Skrin Utama\" atau \"Pasang aplikasi\"."
   }
 }

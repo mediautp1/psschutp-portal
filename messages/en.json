@@ -95,7 +95,11 @@
     "session_not_editable": "A session that has finished can't be changed.",
     "session_not_found_or_cancelled": "Session not found or already cancelled.",
     "reason_required": "Please give a reason.",
-    "past_date": "That date has passed."
+    "past_date": "That date has passed.",
+    "commentLength": "Comments must be 1 to 1,000 characters.",
+    "tooManyPhotos": "At most 10 photos per announcement.",
+    "scheduleInPast": "Choose a publish time in the future.",
+    "postEmpty": "Write something first."
   },
   "Nav": {
     "main": "Main navigation",
@@ -109,16 +113,14 @@
     "titles": "Titles",
     "terms": "Terms",
     "skip": "Skip to content",
-    "sessions": "Class sessions"
+    "sessions": "Class sessions",
+    "posts": "Announcements"
   },
   "Home": {
     "welcome": "Welcome, {name}",
     "feedTitle": "Announcements",
-    "feedSoon": "Club announcements will appear here soon."
-  },
-  "Soon": {
-    "title": "Coming soon",
-    "club": "The org chart, member directory, calendar and club documents will appear here."
+    "newPost": "New announcement",
+    "feedEmpty": "No announcements yet. Check back soon!"
   },
   "Profile": {
     "edit": "Edit profile",
@@ -369,5 +371,138 @@
     "newer": "Newer",
     "older": "Older",
     "pageOf": "Page {page} of {pages}"
+  },
+  "PostCategory": {
+    "latihan": "Training",
+    "program": "Programme",
+    "persembahan": "Performance",
+    "makluman": "Notice",
+    "pencapaian": "Achievement"
+  },
+  "Feed": {
+    "openPhoto": "Open photo {n} of {total}",
+    "photoOf": "Photo {n} of {total}",
+    "closePhoto": "Close",
+    "previous": "Previous",
+    "next": "Next",
+    "reaction": {
+      "like": "Like",
+      "love": "Love",
+      "salute": "Salute",
+      "fire": "Fire"
+    },
+    "comments": "{count, plural, one {# comment} other {# comments}}",
+    "club": "PSSCHUTP",
+    "edit": "Edit announcement",
+    "pinned": "Pinned",
+    "audience": {
+      "exco": "Exco only",
+      "program": "Programme members"
+    },
+    "loadMore": "More",
+    "end": "That's everything for now.",
+    "post": "Announcement",
+    "back": "Back to Home",
+    "member": "Member",
+    "noComments": "No comments yet. Be the first!",
+    "hiddenComment": "This comment is hidden",
+    "commentShown": "Comment shown again",
+    "commentHidden": "Comment hidden",
+    "showComment": "Show comment",
+    "hideComment": "Hide comment",
+    "writeComment": "Write a comment…",
+    "send": "Send"
+  },
+  "Composer": {
+    "newTitle": "New announcement",
+    "editTitle": "Edit announcement",
+    "text": "Text",
+    "write": "Write",
+    "preview": "Preview",
+    "nothing": "(empty)",
+    "placeholder": "What do you want to tell members?",
+    "markdownHint": "**bold**, *italic*, - list, [link](https://…)",
+    "photos": "Photos ({count}/{max})",
+    "removePhoto": "Remove photo {n}",
+    "moveLeft": "Move photo {n} left",
+    "moveRight": "Move photo {n} right",
+    "addPhotos": "Add",
+    "photoHint": "Photos are shrunk automatically before upload.",
+    "category": "Category",
+    "audience": "Who can see it",
+    "audienceAll": "All members",
+    "audienceExco": "Exco only",
+    "pin": "Pin to top",
+    "pinHint": "Pinned announcements are always shown first.",
+    "schedule": "Schedule (optional)",
+    "scheduleHint": "Malaysia time. Leave empty to publish now.",
+    "saveDraft": "Save draft",
+    "scheduleButton": "Schedule",
+    "saveChanges": "Save changes",
+    "publish": "Publish",
+    "done": {
+      "draft": "Draft saved",
+      "publish": "Announcement published",
+      "schedule": "Announcement scheduled"
+    },
+    "hide": "Hide from members",
+    "unhide": "Show again",
+    "hidden": "Announcement hidden",
+    "unhidden": "Announcement shown again",
+    "isHidden": "This announcement is hidden from members.",
+    "delete": "Delete",
+    "deleted": "Announcement deleted",
+    "deleteTitle": "Delete this announcement?",
+    "deleteBody": "Its text, photos, reactions and comments will be deleted for good."
+  },
+  "PostsAdmin": {
+    "title": "Announcements",
+    "description": "Your announcements (exco admin: everyone's).",
+    "new": "New",
+    "filter": "Filter by status",
+    "tab": {
+      "published": "Published",
+      "scheduled": "Scheduled",
+      "draft": "Drafts"
+    },
+    "empty": "No announcements.",
+    "excoOnly": "Exco only",
+    "pinned": "Pinned",
+    "hidden": "Hidden",
+    "publishesAt": "Publishes {date}"
+  },
+  "Club": {
+    "title": "Club",
+    "sections": "Sections",
+    "tab": {
+      "org": "Org chart",
+      "directory": "Member directory"
+    },
+    "noTerm": "No term yet.",
+    "noTitles": "No titles for this term yet.",
+    "term": "Term",
+    "below": "Reporting",
+    "whatsapp": "WhatsApp",
+    "call": "Call",
+    "email": "Email",
+    "search": "Search name or programme",
+    "count": "{count, plural, one {# active member} other {# active members}}",
+    "noMembers": "No members found.",
+    "year": "Year {year}"
+  },
+  "Pwa": {
+    "title": "Notifications & app",
+    "onBody": "Announcement notifications are on for this device.",
+    "offBody": "Get a notification when there's a new announcement.",
+    "turnOn": "Turn on",
+    "turnOff": "Turn off",
+    "turnedOn": "Notifications on",
+    "turnedOff": "Notifications off",
+    "failed": "Couldn't turn on notifications. Please try again.",
+    "denied": "Notifications are blocked in your browser settings. Allow notifications for this site, then reload.",
+    "unsupported": "This browser doesn't support notifications.",
+    "iosNeedsInstall": "On iPhone, add the portal to your Home Screen first (Share → Add to Home Screen), then open it from the icon to turn on notifications.",
+    "install": "Install app",
+    "installHint": "Install the portal on your home screen: open the browser menu and choose \"Add to Home Screen\" or \"Install app\"."
   }
 }
