@@ -152,3 +152,62 @@ For advisors, exco_admin sets the base level to Viewer on the member page.
 On Windows, VS Code can open terminals in `c:\…` (lower-case drive). Vitest then
 loads itself twice and every test fails with "Cannot read properties of undefined
 (reading 'config')". The small launcher restarts it from `C:\…`. No effect elsewhere.
+
+## D-021 QR codes are signed and checked inside the database (2026-12-04)
+
+The spec signs QR codes with `qr_secret` plus an app secret (`QR_SIGNING_SECRET`)
+and checks them in a server action. If the check lived in the app, a member could
+call a "record attendance" database function directly and skip the QR. So both
+signing (`session_qr`) and checking (`check_in`) happen in Postgres with the
+per-session random `qr_secret`, which the app can't even read (column privileges).
+`QR_SIGNING_SECRET` is therefore not needed and was removed from `.env.example`.
+The QR holds a link (`/attendance/scan?c=…`) so a phone's normal camera works too.
+
+## D-022 Who runs class: strict permission table (2026-12-04)
+
+Chosen by the club: only trainer, exco_admin and super_admin can open sessions,
+show the QR, mark attendance, close and cancel (`can_run_sessions()`). Plain exco
+(e.g. Bendahari, Ketua Biro) cannot. Because a member's level is their _highest_
+level, an exco member who also holds the Jurulatih title is still "exco" and cannot
+run class. To let them, give them a trainer-level role in another way (e.g. base level).
+
+## D-023 What counts as a "held" session (2026-12-04)
+
+- Sessions are generated for every class day 14 days ahead (pg_cron, 00:05 MYT).
+- Only sessions a trainer **opened and then closed** count. A session nobody
+  opened stays "scheduled" and isn't counted; a cancelled one isn't counted.
+- Open sessions close automatically when their end time passes (pg_cron, every
+  5 min). Closing marks every active member who joined before the class and hasn't
+  checked in as absent (not advisors with base level viewer).
+- Check-in is allowed from 15 min before to 30 min after the start (settings);
+  after the start it's "late". A class may end after midnight (22:00–00:00).
+- Attendance % = (present + late) ÷ (held − excused). Streak = present/late
+  sessions since the last absence (excused neither breaks nor extends it).
+
+## D-024 Points ledger rules (2026-12-04)
+
+- Every change is a new row; a trigger refuses UPDATE/DELETE/TRUNCATE, even for
+  the database owner. Corrections are "reversal" rows (`reverses_id`, once only).
+- Class points follow the attendance record: changing a status reverses the old
+  entry and adds a new one. Cancelling a session reverses its points.
+- `manual_adjust` (exco_admin, never for yourself, −100..+100, reason required)
+  and `reverse_entry` (super_admin) exist now; their screens come in Phase 4.
+- Check-in attempts are rate-limited to 10 per minute per member.
+
+## D-025 QR decoder served from our own site (2026-12-04)
+
+Phones without a built-in barcode reader (iPhone Safari, Firefox) need a WebAssembly
+decoder. The scanner library would download it from a public CDN; instead
+`scripts/copy-zxing.mjs` (runs on `npm install`) copies it to `public/zxing/`.
+
+## D-026 Points breakdown uses simple bars, not a chart library (2026-12-04)
+
+My Points shows four horizontal bars made with plain CSS. Recharts is kept for the
+analytics dashboard (Phase 5), where real charts are needed.
+
+## D-027 PUBLIC can't execute functions (2026-12-04)
+
+Postgres lets everyone execute new functions by default. Migration
+`20261204000200` removes that for the `public` schema (also for future functions);
+`authenticated` and `service_role` get explicit grants. New functions meant for the
+app must be granted to `authenticated` in their migration.

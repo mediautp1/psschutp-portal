@@ -96,7 +96,7 @@ Target scale: up to ~300 active members, ~20 exco, several years of history. Use
 └─ .env.example
 ```
 
-`.env.example` must list every variable with a comment: `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY` (server only, never in client bundles), `QR_SIGNING_SECRET`, `NEXT_PUBLIC_VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `RESEND_API_KEY`, `NEXT_PUBLIC_SITE_URL`.
+`.env.example` must list every variable with a comment: `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY` (server only, never in client bundles), `NEXT_PUBLIC_VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `RESEND_API_KEY`, `NEXT_PUBLIC_SITE_URL`.
 
 ---
 
@@ -223,7 +223,7 @@ Rules:
 ### 8.1 Class attendance
 - pg_cron job daily at 00:05 MYT creates `class_sessions` for upcoming class days 14 days ahead (idempotent, uses settings).
 - Trainer/exco_admin sees **Today's session** card → **Open session** → full-screen QR view.
-- QR payload = `sessionId.window.signature` where `window = floor(unix_seconds / 30)` and signature = HMAC-SHA256(`qr_secret` + `QR_SIGNING_SECRET`, sessionId + window), truncated. QR refreshes every 30 s with a visible countdown. Accept current and previous window only (≤ 60 s grace).
+- QR payload = `sessionId.window.signature` where `window = floor(unix_seconds / 30)` and signature = HMAC-SHA256(`qr_secret`, sessionId + window), truncated; signed and verified inside the database so the secret never leaves it (D-021). QR refreshes every 30 s with a visible countdown. Accept current and previous window only (≤ 60 s grace).
 - Member taps **Imbas untuk hadir / Scan to check in** → camera → server action `check_in(payload)` validates signature, session open, within check-in window, user active; sets `present` or `late`; idempotent (second scan shows "Already checked in ✓").
 - Manual mode: trainer sees searchable checklist of active members with status buttons (Present, Late, Excused + reason, Absent).
 - Closing a session (manually or automatically at close time) marks remaining active members `absent` (no points).

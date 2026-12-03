@@ -30,6 +30,15 @@ committee. Never create club services on a personal account.
 | --------------- | ------- | ------------ |
 | _(nothing yet)_ |         |              |
 
+## Scheduled jobs (Supabase pg_cron)
+
+| Job                       | When            | What it does                                                                  |
+| ------------------------- | --------------- | ----------------------------------------------------------------------------- |
+| `generate-class-sessions` | Daily 00:05 MYT | Creates class sessions 14 days ahead from Settings (class days, times, venue) |
+| `auto-close-sessions`     | Every 5 minutes | Closes open sessions after their end time and marks non-attenders absent      |
+
+See them in Supabase → Integrations → Cron (or `select * from cron.job`).
+
 ## Yearly / per-term tasks
 
 _(Completed in Phase 5: new term, handover wizard, backup restore, monthly checklist.)_
