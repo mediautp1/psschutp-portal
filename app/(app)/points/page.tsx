@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Trophy } from "lucide-react";
+import { ChevronRight, FileDown, Trophy } from "lucide-react";
 import { getFormatter, getLocale, getTranslations } from "next-intl/server";
 import { PageHeader } from "@/components/page-header";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -117,12 +117,24 @@ export default async function PointsPage({ searchParams }: PageProps<"/points">)
         </CardContent>
       </Card>
 
-      <Card className="border-dashed">
-        <CardContent className="flex items-center gap-3 text-sm text-muted-foreground">
+      <div className="grid gap-3 sm:grid-cols-2">
+        <Link
+          href="/points/leaderboard"
+          className="flex h-14 items-center gap-3 rounded-xl border bg-card px-4 hover:bg-muted"
+        >
           <Trophy className="size-5 text-gold" aria-hidden />
-          {t("leaderboardSoon")}
-        </CardContent>
-      </Card>
+          <span className="flex-1 font-semibold">{t("leaderboard")}</span>
+          <ChevronRight className="size-5 text-muted-foreground" aria-hidden />
+        </Link>
+        <a
+          href="/api/statement"
+          download
+          className="flex h-14 items-center gap-3 rounded-xl border bg-card px-4 hover:bg-muted"
+        >
+          <FileDown className="size-5 text-primary" aria-hidden />
+          <span className="flex-1 font-semibold">{t("statement")}</span>
+        </a>
+      </div>
 
       <section className="flex flex-col gap-3">
         <h2 className="text-xl font-semibold">{t("history")}</h2>
