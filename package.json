@@ -10,12 +10,13 @@
     "typecheck": "next typegen && tsc --noEmit",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "test": "vitest run",
-    "test:watch": "vitest",
+    "test": "node scripts/vitest.mjs run",
+    "test:watch": "node scripts/vitest.mjs",
     "test:e2e": "playwright test",
     "db:link": "supabase link",
     "db:new": "supabase migration new",
     "db:push": "supabase db push --remote",
+    "db:types": "supabase gen types --lang typescript --remote --schema public > lib/supabase/database.types.ts",
     "test:db": "node scripts/test-db.mjs"
   },
   "dependencies": {

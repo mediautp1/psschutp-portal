@@ -3,15 +3,228 @@
     "clubName": "Persatuan Seni Silat Cekak Hanafi",
     "clubShort": "PSSCHUTP",
     "university": "Universiti Teknologi PETRONAS",
-    "appName": "PSSCHUTP Portal"
-  },
-  "Home": {
-    "hello": "Hello PSSCHUTP",
-    "tagline": "The members' portal is being built. See you at the gelanggang!",
-    "today": "Today: {date}"
+    "appName": "PSSCHUTP Portal",
+    "cancel": "Cancel"
   },
   "Language": {
     "label": "Language",
     "switchTo": "Bahasa Melayu"
+  },
+  "SignIn": {
+    "title": "Sign in",
+    "google": "Continue with Google",
+    "note": "New members must be approved by the Secretary before they can use the portal.",
+    "error": "Sign-in didn't work. Please try again."
+  },
+  "Pending": {
+    "title": "Awaiting approval",
+    "signedInAs": "Signed in as {email}",
+    "signOut": "Sign out",
+    "pending": {
+      "title": "Awaiting approval",
+      "body": "Your membership is awaiting approval by the Secretary. You'll be able to get in as soon as it's approved."
+    },
+    "suspended": {
+      "title": "Account suspended",
+      "body": "Your account has been suspended. Please contact the Secretary if you think this is a mistake."
+    },
+    "alumni": {
+      "title": "Alumni account",
+      "body": "Your account is now an alumni account and is no longer active in the portal. Contact the Secretary if you need access."
+    }
+  },
+  "Onboarding": {
+    "title": "Complete your profile",
+    "intro": "Just once. This helps the exco reach you and keep everyone safe at training."
+  },
+  "ProfileForm": {
+    "saved": "Profile saved",
+    "addPhoto": "Add photo",
+    "changePhoto": "Change photo",
+    "photoHint": "A clear photo of your face. We shrink it automatically.",
+    "fullName": "Full name",
+    "studentId": "Student ID",
+    "yearOfStudy": "Year of study",
+    "choose": "Choose",
+    "year": "Year {year}",
+    "programme": "Programme",
+    "programmeHint": "For example: Mechanical Engineering",
+    "phone": "Phone number",
+    "showPhone": "Show my phone number to members",
+    "showPhoneHint": "If off, only exco can see your number.",
+    "emergency": "Emergency contact",
+    "emergencyName": "Name",
+    "emergencyPhone": "Phone number",
+    "pdpaTitle": "Privacy notice (PDPA 2010)",
+    "pdpaBody": "PSSCHUTP stores your personal information to manage membership, training attendance and club activities.",
+    "pdpaWhat": "What we store: name, email, student ID, programme, year, phone, emergency contact, photo, attendance and points.",
+    "pdpaWho": "Who sees it: other members only see your name, photo, programme and phone (if you allow it). Full details are only for the exco who manage membership.",
+    "pdpaRights": "Your rights: you can update your details at any time and ask the exco to delete your data.",
+    "pdpaAgree": "I agree that PSSCHUTP may store and use my information as described above.",
+    "finish": "Finish",
+    "save": "Save"
+  },
+  "Validation": {
+    "required": "Please fill in this field.",
+    "tooLong": "Too long.",
+    "studentId": "Invalid student ID (letters and numbers only).",
+    "year": "Please choose your year of study.",
+    "phone": "Not a valid Malaysian phone number. Example: 012-345 6789",
+    "consent": "Please tick the box to continue."
+  },
+  "Errors": {
+    "notAllowed": "You're not allowed to do that.",
+    "notFound": "Not found.",
+    "invalidState": "That isn't possible in the current state.",
+    "duplicate": "This already exists.",
+    "invalid": "Please check the details you entered.",
+    "failed": "Something went wrong. Please try again.",
+    "photoRequired": "Please add a profile photo.",
+    "photoType": "Please choose an image file (JPG, PNG or WebP).",
+    "photoSize": "The photo is too large (5 MB maximum).",
+    "photoUpload": "The photo didn't upload. Please try again.",
+    "studentIdTaken": "This student ID is already registered by another member."
+  },
+  "Nav": {
+    "main": "Main navigation",
+    "home": "Home",
+    "attendance": "Attendance",
+    "points": "Points",
+    "club": "Club",
+    "profile": "Profile",
+    "admin": "Admin",
+    "members": "Members",
+    "titles": "Titles",
+    "terms": "Terms",
+    "skip": "Skip to content"
+  },
+  "Home": {
+    "welcome": "Welcome, {name}",
+    "feedTitle": "Announcements",
+    "feedSoon": "Club announcements will appear here soon."
+  },
+  "Soon": {
+    "title": "Coming soon",
+    "attendance": "Scan the QR code to check in to training and see your attendance record here.",
+    "points": "Your points, the leaderboard and your points statement will appear here.",
+    "club": "The org chart, member directory, calendar and club documents will appear here."
+  },
+  "Profile": {
+    "edit": "Edit profile",
+    "studentId": "Student ID",
+    "programme": "Programme",
+    "yearOfStudy": "Year of study",
+    "silatLevel": "Silat level",
+    "phone": "Phone",
+    "phoneHidden": "hidden from members",
+    "emergency": "Emergency contact",
+    "memberSince": "Member since",
+    "admin": "Admin",
+    "signOut": "Sign out"
+  },
+  "Levels": {
+    "viewer": "Viewer",
+    "member": "Member",
+    "trainer": "Trainer",
+    "exco": "Exco",
+    "exco_admin": "Exco Admin",
+    "super_admin": "Super Admin"
+  },
+  "Status": {
+    "pending": "Pending",
+    "active": "Active",
+    "alumni": "Alumni",
+    "suspended": "Suspended"
+  },
+  "MembersAdmin": {
+    "title": "Members",
+    "description": "Approve new sign-ups and manage members.",
+    "filter": "Filter by status",
+    "search": "Search name, email or student ID",
+    "noPending": "No new sign-ups waiting.",
+    "empty": "No members found.",
+    "signedUp": "Signed up {date}",
+    "year": "Year {year}",
+    "notOnboarded": "Profile not completed yet",
+    "approve": "Approve",
+    "approved": "Member approved",
+    "reject": "Reject",
+    "rejected": "Sign-up rejected",
+    "rejectTitle": "Reject this sign-up?",
+    "rejectBody": "The account {email} will be deleted. They can sign up again later.",
+    "open": "Open {name}"
+  },
+  "MemberAdmin": {
+    "title": "Member details",
+    "back": "Back to members",
+    "access": "Status and access",
+    "selfLocked": "You can't change your own status or level.",
+    "higherLocked": "This member has a higher level than you.",
+    "status": "Status",
+    "baseLevel": "Base level",
+    "baseLevelHint": "Titles in the current term can raise this. For advisors, choose Viewer.",
+    "silatLevel": "Silat level",
+    "noSilatLevel": "Not set",
+    "saved": "Saved",
+    "titles": "Titles",
+    "term": "Term",
+    "noTitles": "No titles for this term.",
+    "chooseTitle": "Choose a title",
+    "addTitle": "Add",
+    "titleAdded": "Title added",
+    "titleRemoved": "Title removed",
+    "removeTitle": "Remove title {title}",
+    "removeTitleConfirm": "Remove this title?",
+    "removeTitleBody": "{name} will no longer hold {title} for this term.",
+    "remove": "Remove",
+    "details": "Details",
+    "email": "Email",
+    "studentId": "Student ID",
+    "programme": "Programme",
+    "yearOfStudy": "Year of study",
+    "phone": "Phone",
+    "emergency": "Emergency contact",
+    "signedUp": "Signed up",
+    "joined": "Approved",
+    "pdpa": "PDPA consent",
+    "notYet": "Not yet"
+  },
+  "TermsAdmin": {
+    "title": "Terms",
+    "description": "Each term has its own exco line-up. Only one term can be the current term.",
+    "new": "New term",
+    "create": "Create",
+    "created": "Term created",
+    "name": "Term name",
+    "start": "Start date",
+    "end": "End date",
+    "current": "Current",
+    "makeCurrent": "Make current",
+    "madeCurrent": "Current term updated",
+    "makeCurrentTitle": "Make {name} the current term?",
+    "makeCurrentBody": "Titles from the old term stop giving access. Make sure the new term's titles are assigned first.",
+    "edit": "Edit {name}",
+    "save": "Save",
+    "saved": "Term saved"
+  },
+  "TitlesAdmin": {
+    "title": "Titles",
+    "description": "Titles build the org chart and set what their holders can do.",
+    "new": "New title",
+    "create": "Create",
+    "created": "Title created",
+    "nameMs": "Name (Bahasa Melayu)",
+    "nameEn": "Name (English)",
+    "level": "Access level",
+    "bureau": "Bureau",
+    "parent": "Reports to",
+    "noParent": "None (top level)",
+    "order": "Order",
+    "active": "Active",
+    "activeHint": "Inactive titles can't be given to members.",
+    "inactive": "Inactive",
+    "edit": "Edit {name}",
+    "save": "Save",
+    "saved": "Title saved"
   }
 }

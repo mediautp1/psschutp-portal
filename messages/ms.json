@@ -3,15 +3,228 @@
     "clubName": "Persatuan Seni Silat Cekak Hanafi",
     "clubShort": "PSSCHUTP",
     "university": "Universiti Teknologi PETRONAS",
-    "appName": "Portal PSSCHUTP"
-  },
-  "Home": {
-    "hello": "Hello PSSCHUTP",
-    "tagline": "Portal ahli sedang dibina. Jumpa di gelanggang!",
-    "today": "Hari ini: {date}"
+    "appName": "Portal PSSCHUTP",
+    "cancel": "Batal"
   },
   "Language": {
     "label": "Bahasa",
     "switchTo": "English"
+  },
+  "SignIn": {
+    "title": "Log masuk",
+    "google": "Teruskan dengan Google",
+    "note": "Ahli baharu perlu diluluskan oleh Setiausaha sebelum boleh menggunakan portal.",
+    "error": "Log masuk tidak berjaya. Sila cuba lagi."
+  },
+  "Pending": {
+    "title": "Menunggu kelulusan",
+    "signedInAs": "Log masuk sebagai {email}",
+    "signOut": "Log keluar",
+    "pending": {
+      "title": "Menunggu kelulusan",
+      "body": "Keahlian anda sedang menunggu kelulusan Setiausaha. Anda akan dapat masuk sebaik sahaja diluluskan."
+    },
+    "suspended": {
+      "title": "Akaun digantung",
+      "body": "Akaun anda telah digantung. Sila hubungi Setiausaha jika anda rasa ini satu kesilapan."
+    },
+    "alumni": {
+      "title": "Akaun alumni",
+      "body": "Akaun anda kini berstatus alumni dan tidak lagi aktif di portal. Hubungi Setiausaha jika anda perlukan akses."
+    }
+  },
+  "Onboarding": {
+    "title": "Lengkapkan profil anda",
+    "intro": "Sekali sahaja. Maklumat ini membantu exco menghubungi anda dan menjaga keselamatan semasa latihan."
+  },
+  "ProfileForm": {
+    "saved": "Profil disimpan",
+    "addPhoto": "Tambah gambar",
+    "changePhoto": "Tukar gambar",
+    "photoHint": "Gambar wajah yang jelas. Kami mengecilkannya secara automatik.",
+    "fullName": "Nama penuh",
+    "studentId": "No. pelajar",
+    "yearOfStudy": "Tahun pengajian",
+    "choose": "Pilih",
+    "year": "Tahun {year}",
+    "programme": "Program pengajian",
+    "programmeHint": "Contoh: Kejuruteraan Mekanikal",
+    "phone": "No. telefon",
+    "showPhone": "Tunjukkan nombor telefon kepada ahli",
+    "showPhoneHint": "Jika dimatikan, hanya exco yang boleh melihat nombor anda.",
+    "emergency": "Kenalan kecemasan",
+    "emergencyName": "Nama",
+    "emergencyPhone": "No. telefon",
+    "pdpaTitle": "Notis privasi (PDPA 2010)",
+    "pdpaBody": "PSSCHUTP menyimpan maklumat peribadi anda untuk menguruskan keahlian, kehadiran latihan dan aktiviti kelab.",
+    "pdpaWhat": "Apa yang disimpan: nama, e-mel, no. pelajar, program, tahun, telefon, kenalan kecemasan, gambar, kehadiran dan mata.",
+    "pdpaWho": "Siapa boleh lihat: ahli lain hanya melihat nama, gambar, program dan telefon (jika anda benarkan). Butiran penuh hanya untuk exco yang menguruskan keahlian.",
+    "pdpaRights": "Hak anda: anda boleh mengemas kini maklumat bila-bila masa dan meminta exco memadam data anda.",
+    "pdpaAgree": "Saya bersetuju PSSCHUTP menyimpan dan menggunakan maklumat saya seperti di atas.",
+    "finish": "Selesai",
+    "save": "Simpan"
+  },
+  "Validation": {
+    "required": "Sila isi ruangan ini.",
+    "tooLong": "Terlalu panjang.",
+    "studentId": "No. pelajar tidak sah (huruf dan nombor sahaja).",
+    "year": "Sila pilih tahun pengajian.",
+    "phone": "Nombor telefon Malaysia tidak sah. Contoh: 012-345 6789",
+    "consent": "Sila tandakan persetujuan untuk meneruskan."
+  },
+  "Errors": {
+    "notAllowed": "Anda tidak dibenarkan berbuat demikian.",
+    "notFound": "Tidak dijumpai.",
+    "invalidState": "Tindakan ini tidak sah untuk status semasa.",
+    "duplicate": "Rekod ini sudah wujud.",
+    "invalid": "Sila semak maklumat yang diisi.",
+    "failed": "Sesuatu tidak kena. Sila cuba lagi.",
+    "photoRequired": "Sila tambah gambar profil.",
+    "photoType": "Sila pilih fail gambar (JPG, PNG atau WebP).",
+    "photoSize": "Gambar terlalu besar (maksimum 5 MB).",
+    "photoUpload": "Gambar gagal dimuat naik. Sila cuba lagi.",
+    "studentIdTaken": "No. pelajar ini sudah didaftarkan oleh ahli lain."
+  },
+  "Nav": {
+    "main": "Navigasi utama",
+    "home": "Utama",
+    "attendance": "Kehadiran",
+    "points": "Mata",
+    "club": "Kelab",
+    "profile": "Profil",
+    "admin": "Admin",
+    "members": "Ahli",
+    "titles": "Jawatan",
+    "terms": "Sesi",
+    "skip": "Langkau ke kandungan"
+  },
+  "Home": {
+    "welcome": "Selamat datang, {name}",
+    "feedTitle": "Pengumuman",
+    "feedSoon": "Pengumuman kelab akan dipaparkan di sini tidak lama lagi."
+  },
+  "Soon": {
+    "title": "Akan datang",
+    "attendance": "Imbas kod QR untuk hadir latihan dan lihat rekod kehadiran anda di sini.",
+    "points": "Mata anda, papan pendahulu dan penyata mata akan dipaparkan di sini.",
+    "club": "Carta organisasi, direktori ahli, kalendar dan dokumen kelab akan dipaparkan di sini."
+  },
+  "Profile": {
+    "edit": "Kemas kini profil",
+    "studentId": "No. pelajar",
+    "programme": "Program",
+    "yearOfStudy": "Tahun pengajian",
+    "silatLevel": "Peringkat silat",
+    "phone": "Telefon",
+    "phoneHidden": "disembunyikan daripada ahli",
+    "emergency": "Kenalan kecemasan",
+    "memberSince": "Ahli sejak",
+    "admin": "Admin",
+    "signOut": "Log keluar"
+  },
+  "Levels": {
+    "viewer": "Pemerhati",
+    "member": "Ahli",
+    "trainer": "Jurulatih",
+    "exco": "Exco",
+    "exco_admin": "Exco Admin",
+    "super_admin": "Super Admin"
+  },
+  "Status": {
+    "pending": "Menunggu",
+    "active": "Aktif",
+    "alumni": "Alumni",
+    "suspended": "Digantung"
+  },
+  "MembersAdmin": {
+    "title": "Ahli",
+    "description": "Luluskan pendaftaran baharu dan urus ahli.",
+    "filter": "Tapis mengikut status",
+    "search": "Cari nama, e-mel atau no. pelajar",
+    "noPending": "Tiada pendaftaran baharu yang menunggu.",
+    "empty": "Tiada ahli dijumpai.",
+    "signedUp": "Mendaftar {date}",
+    "year": "Tahun {year}",
+    "notOnboarded": "Profil belum dilengkapkan",
+    "approve": "Luluskan",
+    "approved": "Ahli diluluskan",
+    "reject": "Tolak",
+    "rejected": "Pendaftaran ditolak",
+    "rejectTitle": "Tolak pendaftaran ini?",
+    "rejectBody": "Akaun {email} akan dipadam. Mereka boleh mendaftar semula kemudian.",
+    "open": "Buka {name}"
+  },
+  "MemberAdmin": {
+    "title": "Butiran ahli",
+    "back": "Kembali ke senarai ahli",
+    "access": "Status dan akses",
+    "selfLocked": "Anda tidak boleh menukar status atau tahap akaun anda sendiri.",
+    "higherLocked": "Ahli ini mempunyai tahap lebih tinggi daripada anda.",
+    "status": "Status",
+    "baseLevel": "Tahap asas",
+    "baseLevelHint": "Jawatan dalam sesi semasa boleh menaikkan tahap ini. Untuk penasihat, pilih Pemerhati.",
+    "silatLevel": "Peringkat silat",
+    "noSilatLevel": "Belum ditetapkan",
+    "saved": "Disimpan",
+    "titles": "Jawatan",
+    "term": "Sesi",
+    "noTitles": "Tiada jawatan untuk sesi ini.",
+    "chooseTitle": "Pilih jawatan",
+    "addTitle": "Tambah",
+    "titleAdded": "Jawatan ditambah",
+    "titleRemoved": "Jawatan dibuang",
+    "removeTitle": "Buang jawatan {title}",
+    "removeTitleConfirm": "Buang jawatan ini?",
+    "removeTitleBody": "{name} tidak lagi memegang jawatan {title} untuk sesi ini.",
+    "remove": "Buang",
+    "details": "Butiran",
+    "email": "E-mel",
+    "studentId": "No. pelajar",
+    "programme": "Program",
+    "yearOfStudy": "Tahun pengajian",
+    "phone": "Telefon",
+    "emergency": "Kenalan kecemasan",
+    "signedUp": "Mendaftar",
+    "joined": "Diluluskan",
+    "pdpa": "Persetujuan PDPA",
+    "notYet": "Belum"
+  },
+  "TermsAdmin": {
+    "title": "Sesi",
+    "description": "Setiap sesi mempunyai barisan exco sendiri. Hanya satu sesi boleh menjadi sesi semasa.",
+    "new": "Sesi baharu",
+    "create": "Cipta",
+    "created": "Sesi dicipta",
+    "name": "Nama sesi",
+    "start": "Tarikh mula",
+    "end": "Tarikh tamat",
+    "current": "Semasa",
+    "makeCurrent": "Jadikan semasa",
+    "madeCurrent": "Sesi semasa dikemas kini",
+    "makeCurrentTitle": "Jadikan {name} sesi semasa?",
+    "makeCurrentBody": "Jawatan dalam sesi lama tidak lagi memberi akses. Pastikan jawatan sesi baharu sudah ditetapkan dahulu.",
+    "edit": "Sunting {name}",
+    "save": "Simpan",
+    "saved": "Sesi disimpan"
+  },
+  "TitlesAdmin": {
+    "title": "Jawatan",
+    "description": "Jawatan menentukan carta organisasi dan tahap akses pemegangnya.",
+    "new": "Jawatan baharu",
+    "create": "Cipta",
+    "created": "Jawatan dicipta",
+    "nameMs": "Nama (Bahasa Melayu)",
+    "nameEn": "Nama (English)",
+    "level": "Tahap akses",
+    "bureau": "Biro",
+    "parent": "Di bawah jawatan",
+    "noParent": "Tiada (paling atas)",
+    "order": "Susunan",
+    "active": "Aktif",
+    "activeHint": "Jawatan tidak aktif tidak boleh diberikan kepada ahli.",
+    "inactive": "Tidak aktif",
+    "edit": "Sunting {name}",
+    "save": "Simpan",
+    "saved": "Jawatan disimpan"
   }
 }
