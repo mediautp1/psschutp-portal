@@ -98,3 +98,57 @@ nobody needs Docker. Consequences:
 - Demo data is clearly marked and removed with one script before real members join.
 - Take care: a broken migration affects the live site. Test risky changes on a branch
   and read the SQL before pushing. A second free project can be added later if needed.
+
+## D-014 Google picture kept separately from the uploaded photo (2026-12-03)
+
+`profiles.avatar_url` stores the picture Google sends at sign-up; `profiles.photo_path`
+is the photo the member uploads during onboarding (in the private `avatars` bucket).
+The app shows the uploaded photo and falls back to the Google picture.
+
+## D-015 Members see each other only through `directory_members()` (2026-12-03)
+
+Row-Level Security works per row, not per column, so letting members `select` other
+profiles would also expose student IDs and emergency contacts. Instead:
+
+- a member can read only **their own** `profiles` row;
+- exco_admin can read all rows (they approve members and need the details);
+- everyone else uses the function `directory_members()`, which returns only public
+  fields, and the phone number only when `show_phone` is on.
+
+A function is used instead of a view because Supabase flags "security definer" views
+as a security risk.
+
+## D-016 Explicit GRANTs in every migration (2026-12-03)
+
+This Supabase project doesn't automatically give the API roles access to new tables.
+Every migration that creates a table must `GRANT` the statements the app needs
+(see `20261203000300_phase1_grants.sql`), and RLS policies then pick the rows.
+Signed-out visitors (`anon`) get nothing.
+
+## D-017 Sign-up order: approve first, then onboarding (2026-12-03)
+
+New users land on `/pending` until the Secretary approves them, then complete their
+profile at `/onboarding` (outside the `(app)` layout, so there's no navigation until
+it's done). Only `active` members can use the portal: pending, suspended and alumni
+accounts all see `/pending` with a matching message. Rejecting a sign-up **deletes**
+the account (we don't keep data of people who aren't members); they can sign up again.
+
+## D-018 Admin functions are callable by signed-in users on purpose (2026-12-03)
+
+Supabase's advisor warns that `approve_member`, `set_member_status`, `has_permission`
+and similar `SECURITY DEFINER` functions can be called by any signed-in user. That's
+intended: each one checks the caller's permission first and raises "Not allowed"
+otherwise (covered by `supabase/tests/phase1_rls.sql`). Nobody can act on themselves
+or on someone with a higher level, or hand out a level or title above their own.
+
+## D-019 Advisors need base level "viewer" (2026-12-03)
+
+Effective permission is the **highest** of base level and current-term titles, so a
+member who is given the Penasihat (viewer) title still has their base `member` level.
+For advisors, exco_admin sets the base level to Viewer on the member page.
+
+## D-020 `npm test` starts Vitest through `scripts/vitest.mjs` (2026-12-03)
+
+On Windows, VS Code can open terminals in `c:\…` (lower-case drive). Vitest then
+loads itself twice and every test fails with "Cannot read properties of undefined
+(reading 'config')". The small launcher restarts it from `C:\…`. No effect elsewhere.

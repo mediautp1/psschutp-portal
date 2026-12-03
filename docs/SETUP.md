@@ -354,11 +354,16 @@ If you do go with Resend:
 
 ## 8. First Super Admin
 
-_(Available after Phase 1 creates the tables.)_ Sign in to the portal once, then in
-Supabase → **SQL Editor** run (with your own email):
+Sign in to the portal once with **Continue with Google** (you'll land on the "awaiting
+approval" page). Then in Supabase → **SQL Editor** run, with the Gmail you signed in with:
 
 ```sql
 update public.profiles
 set permission_level = 'super_admin', status = 'active'
 where email = 'your.name@gmail.com';
 ```
+
+Refresh the portal: you'll be asked to complete your profile, then you're in. From
+then on, approve everyone else from **Admin → Members** in the portal. Give the
+Secretary the **Setiausaha** title (Admin → Members → their name → Titles) so they
+can approve members too.

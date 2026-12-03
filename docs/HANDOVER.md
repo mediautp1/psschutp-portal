@@ -8,14 +8,14 @@ it records what exists so far.
 All services are owned by the **club Gmail account** so they pass from committee to
 committee. Never create club services on a personal account.
 
-| Service       | Account / owner     | What it's for                 | Notes                     |
-| ------------- | ------------------- | ----------------------------- | ------------------------- |
-| Gmail         | club Gmail          | Owns every other account      | Recovery codes: _(where)_ |
-| GitHub        | `mediautp1`         | Code, CI                      |                           |
-| Supabase      | club Gmail          | Database, login, file storage | Free plan, Singapore      |
-| Vercel        | club Gmail          | Hosting                       | Hobby (free)              |
-| Google Cloud  | club Gmail          | "Continue with Google"        |                           |
-| Email sending | _(fill in)_         | Notification emails           |                           |
+| Service       | Account / owner | What it's for                 | Notes                     |
+| ------------- | --------------- | ----------------------------- | ------------------------- |
+| Gmail         | club Gmail      | Owns every other account      | Recovery codes: _(where)_ |
+| GitHub        | `mediautp1`     | Code, CI                      |                           |
+| Supabase      | club Gmail      | Database, login, file storage | Free plan, Singapore      |
+| Vercel        | club Gmail      | Hosting                       | Hobby (free)              |
+| Google Cloud  | club Gmail      | "Continue with Google"        |                           |
+| Email sending | _(fill in)_     | Notification emails           |                           |
 
 ## Where secrets are kept
 

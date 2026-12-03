@@ -73,6 +73,8 @@ Open <http://localhost:3000>. Sign in with **Continue with Google**.
 | `npm run dev`       | Start the app at http://localhost:3000        |
 | `npm run db:new x`  | Create a new empty migration file named `x`   |
 | `npm run db:push`   | Apply new migrations to the Supabase database |
+| `npm run db:types`  | Regenerate `lib/supabase/database.types.ts`   |
+| `npm run test:db`   | Run the database security (RLS) tests         |
 | `npm run typecheck` | Check TypeScript types                        |
 | `npm run lint`      | Check code for common mistakes                |
 | `npm run format`    | Auto-format all files with Prettier           |
