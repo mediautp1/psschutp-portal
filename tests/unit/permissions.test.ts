@@ -1,5 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { atLeast, can, effectivePermission, grantableLevels, rank } from "@/lib/permissions";
+import {
+  atLeast,
+  can,
+  canRunSessions,
+  effectivePermission,
+  grantableLevels,
+  rank,
+} from "@/lib/permissions";
 
 describe("permission levels", () => {
   it("are ordered viewer < member < trainer < exco < exco_admin < super_admin", () => {
@@ -62,5 +69,23 @@ describe("can", () => {
     expect(can.editSettings("super_admin")).toBe(true);
     expect(can.viewApp("viewer")).toBe(true);
     expect(can.viewApp(null)).toBe(false);
+  });
+});
+
+describe("canRunSessions (strict spec, mirrors public.can_run_sessions)", () => {
+  it("allows trainer, exco_admin and super_admin only", () => {
+    expect(canRunSessions("trainer")).toBe(true);
+    expect(canRunSessions("exco_admin")).toBe(true);
+    expect(canRunSessions("super_admin")).toBe(true);
+    expect(canRunSessions("exco")).toBe(false);
+    expect(canRunSessions("member")).toBe(false);
+    expect(canRunSessions("viewer")).toBe(false);
+    expect(canRunSessions(null)).toBe(false);
+  });
+
+  it("shows the Admin section to session runners and exco_admin", () => {
+    expect(can.seeAdmin("trainer")).toBe(true);
+    expect(can.seeAdmin("exco")).toBe(false);
+    expect(can.seeAdmin("exco_admin")).toBe(true);
   });
 });

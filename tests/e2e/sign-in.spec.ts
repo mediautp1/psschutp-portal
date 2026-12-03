@@ -3,7 +3,15 @@ import { expect, test } from "@playwright/test";
 // Signed-out visitors: every page leads to the sign-in screen, which only offers Google.
 
 test("signed-out visitors are sent to the sign-in page", async ({ page }) => {
-  for (const path of ["/", "/profile", "/admin/members", "/onboarding"]) {
+  for (const path of [
+    "/",
+    "/profile",
+    "/admin/members",
+    "/onboarding",
+    "/attendance/scan?c=abc",
+    "/points",
+    "/admin/sessions",
+  ]) {
     await page.goto(path);
     await expect(page).toHaveURL(/\/sign-in$/);
   }
