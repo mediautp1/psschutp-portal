@@ -188,6 +188,39 @@ export type Database = {
           },
         ];
       };
+      notification_outbox: {
+        Row: {
+          attempts: number;
+          created_at: string;
+          id: string;
+          post_id: string;
+          sent_at: string | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          attempts?: number;
+          created_at?: string;
+          id?: string;
+          post_id: string;
+          sent_at?: string | null;
+        };
+        Update: {
+          attempts?: number;
+          created_at?: string;
+          id?: string;
+          post_id?: string;
+          sent_at?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "notification_outbox_post_id_fkey";
+            columns: ["post_id"];
+            isOneToOne: true;
+            referencedRelation: "posts";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       point_rules: {
         Row: {
           active: boolean;
@@ -310,6 +343,191 @@ export type Database = {
           },
         ];
       };
+      post_comments: {
+        Row: {
+          body: string;
+          created_at: string;
+          hidden: boolean;
+          id: string;
+          post_id: string;
+          profile_id: string;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          body: string;
+          created_at?: string;
+          hidden?: boolean;
+          id?: string;
+          post_id: string;
+          profile_id: string;
+          updated_at?: string;
+        };
+        Update: {
+          body?: string;
+          created_at?: string;
+          hidden?: boolean;
+          id?: string;
+          post_id?: string;
+          profile_id?: string;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "post_comments_post_id_fkey";
+            columns: ["post_id"];
+            isOneToOne: false;
+            referencedRelation: "posts";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "post_comments_profile_id_fkey";
+            columns: ["profile_id"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      post_media: {
+        Row: {
+          created_at: string;
+          display_order: number;
+          height: number;
+          id: string;
+          post_id: string;
+          storage_path: string;
+          width: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          display_order?: number;
+          height: number;
+          id?: string;
+          post_id: string;
+          storage_path: string;
+          width: number;
+        };
+        Update: {
+          created_at?: string;
+          display_order?: number;
+          height?: number;
+          id?: string;
+          post_id?: string;
+          storage_path?: string;
+          width?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "post_media_post_id_fkey";
+            columns: ["post_id"];
+            isOneToOne: false;
+            referencedRelation: "posts";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      post_reactions: {
+        Row: {
+          created_at: string;
+          id: string;
+          post_id: string;
+          profile_id: string;
+          type: Database["public"]["Enums"]["reaction_type"];
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          id?: string;
+          post_id: string;
+          profile_id: string;
+          type: Database["public"]["Enums"]["reaction_type"];
+          updated_at?: string;
+        };
+        Update: {
+          created_at?: string;
+          id?: string;
+          post_id?: string;
+          profile_id?: string;
+          type?: Database["public"]["Enums"]["reaction_type"];
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "post_reactions_post_id_fkey";
+            columns: ["post_id"];
+            isOneToOne: false;
+            referencedRelation: "posts";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "post_reactions_profile_id_fkey";
+            columns: ["profile_id"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      posts: {
+        Row: {
+          audience: Database["public"]["Enums"]["post_audience"];
+          author_id: string | null;
+          body: string;
+          category: Database["public"]["Enums"]["post_category"];
+          created_at: string;
+          hidden: boolean;
+          id: string;
+          pinned: boolean;
+          program_id: string | null;
+          publish_at: string | null;
+          published_at: string | null;
+          status: Database["public"]["Enums"]["post_status"];
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          audience?: Database["public"]["Enums"]["post_audience"];
+          author_id?: string | null;
+          body: string;
+          category?: Database["public"]["Enums"]["post_category"];
+          created_at?: string;
+          hidden?: boolean;
+          id?: string;
+          pinned?: boolean;
+          program_id?: string | null;
+          publish_at?: string | null;
+          published_at?: string | null;
+          status?: Database["public"]["Enums"]["post_status"];
+          updated_at?: string;
+        };
+        Update: {
+          audience?: Database["public"]["Enums"]["post_audience"];
+          author_id?: string | null;
+          body?: string;
+          category?: Database["public"]["Enums"]["post_category"];
+          created_at?: string;
+          hidden?: boolean;
+          id?: string;
+          pinned?: boolean;
+          program_id?: string | null;
+          publish_at?: string | null;
+          published_at?: string | null;
+          status?: Database["public"]["Enums"]["post_status"];
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "posts_author_id_fkey";
+            columns: ["author_id"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       profiles: {
         Row: {
           avatar_url: string | null;
@@ -387,6 +605,42 @@ export type Database = {
             columns: ["silat_level_id"];
             isOneToOne: false;
             referencedRelation: "silat_levels";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      push_subscriptions: {
+        Row: {
+          auth: string;
+          created_at: string;
+          endpoint: string;
+          id: string;
+          p256dh: string;
+          profile_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          auth: string;
+          created_at?: string;
+          endpoint: string;
+          id?: string;
+          p256dh: string;
+          profile_id: string;
+        };
+        Update: {
+          auth?: string;
+          created_at?: string;
+          endpoint?: string;
+          id?: string;
+          p256dh?: string;
+          profile_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "push_subscriptions_profile_id_fkey";
+            columns: ["profile_id"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
             referencedColumns: ["id"];
           },
         ];
@@ -671,6 +925,39 @@ export type Database = {
           },
         ];
       };
+      post_comment_counts: {
+        Row: {
+          count: number | null;
+          post_id: string | null;
+        };
+        ComputedFields: never;
+        Relationships: [
+          {
+            foreignKeyName: "post_comments_post_id_fkey";
+            columns: ["post_id"];
+            isOneToOne: false;
+            referencedRelation: "posts";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      post_reaction_counts: {
+        Row: {
+          count: number | null;
+          post_id: string | null;
+          type: Database["public"]["Enums"]["reaction_type"] | null;
+        };
+        ComputedFields: never;
+        Relationships: [
+          {
+            foreignKeyName: "post_reactions_post_id_fkey";
+            columns: ["post_id"];
+            isOneToOne: false;
+            referencedRelation: "posts";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
     };
     Functions: {
       approve_member: { Args: { p_profile_id: string }; Returns: undefined };
@@ -686,6 +973,7 @@ export type Database = {
         Args: { p_attendance_id: string };
         Returns: undefined;
       };
+      can_edit_post: { Args: { p_post_id: string }; Returns: boolean };
       can_run_sessions: { Args: Record<PropertyKey, never>; Returns: boolean };
       cancel_session: {
         Args: { p_reason: string; p_session_id: string };
@@ -748,18 +1036,47 @@ export type Database = {
         };
         Returns: undefined;
       };
+      member_cards: {
+        Args: { p_ids: string[] };
+        Returns: {
+          avatar_url: string;
+          full_name: string;
+          id: string;
+          photo_path: string;
+        }[];
+      };
       myt: { Args: { p_date: string; p_time: string }; Returns: string };
       myt_today: { Args: Record<PropertyKey, never>; Returns: string };
       open_session: { Args: { p_session_id: string }; Returns: undefined };
+      publish_scheduled_posts: {
+        Args: Record<PropertyKey, never>;
+        Returns: number;
+      };
+      push_recipients: {
+        Args: { p_post_id: string };
+        Returns: {
+          auth: string;
+          endpoint: string;
+          p256dh: string;
+        }[];
+      };
       qr_signature: {
         Args: { p_secret: string; p_session_id: string; p_window: number };
         Returns: string;
       };
       qr_window: { Args: Record<PropertyKey, never>; Returns: number };
       reject_member: { Args: { p_profile_id: string }; Returns: undefined };
+      request_push_dispatch: {
+        Args: Record<PropertyKey, never>;
+        Returns: undefined;
+      };
       reverse_entry: {
         Args: { p_ledger_id: string; p_reason: string };
         Returns: string;
+      };
+      save_push_subscription: {
+        Args: { p_auth: string; p_endpoint: string; p_p256dh: string };
+        Returns: undefined;
       };
       session_qr: { Args: { p_session_id: string }; Returns: Json };
       set_base_permission: {
@@ -767,6 +1084,10 @@ export type Database = {
           p_level: Database["public"]["Enums"]["permission_level"];
           p_profile_id: string;
         };
+        Returns: undefined;
+      };
+      set_comment_hidden: {
+        Args: { p_comment_id: string; p_hidden: boolean };
         Returns: undefined;
       };
       set_current_term: { Args: { p_term_id: string }; Returns: undefined };
@@ -799,6 +1120,10 @@ export type Database = {
       member_status: "pending" | "active" | "alumni" | "suspended";
       permission_level: "viewer" | "member" | "trainer" | "exco" | "exco_admin" | "super_admin";
       point_source: "class" | "program" | "performance" | "bonus";
+      post_audience: "all" | "exco" | "program";
+      post_category: "latihan" | "program" | "persembahan" | "makluman" | "pencapaian";
+      post_status: "draft" | "scheduled" | "published";
+      reaction_type: "like" | "love" | "salute" | "fire";
       session_kind: "regular" | "extra";
       session_status: "scheduled" | "open" | "closed" | "cancelled";
     };
@@ -928,6 +1253,10 @@ export const Constants = {
       member_status: ["pending", "active", "alumni", "suspended"],
       permission_level: ["viewer", "member", "trainer", "exco", "exco_admin", "super_admin"],
       point_source: ["class", "program", "performance", "bonus"],
+      post_audience: ["all", "exco", "program"],
+      post_category: ["latihan", "program", "persembahan", "makluman", "pencapaian"],
+      post_status: ["draft", "scheduled", "published"],
+      reaction_type: ["like", "love", "salute", "fire"],
       session_kind: ["regular", "extra"],
       session_status: ["scheduled", "open", "closed", "cancelled"],
     },
