@@ -82,5 +82,54 @@ export async function sendPendingNotifications(): Promise<{ posts: number; sent:
     if (gone.length) await db.from("push_subscriptions").delete().in("endpoint", gone);
   }
 
+  sent += await sendMemberNotifications(db);
   return { posts: queue?.length ?? 0, sent };
+}
+
+/** Direct notifications to one member (e.g. "Program approved: +23 points"). */
+async function sendMemberNotifications(db: ReturnType<typeof createAdminClient>): Promise<number> {
+  const { data: queue } = await db
+    .from("member_notifications")
+    .select("id, profile_id, title, body, url, attempts")
+    .is("sent_at", null)
+    .lt("attempts", 5)
+    .order("created_at")
+    .limit(50);
+
+  let sent = 0;
+  for (const item of queue ?? []) {
+    const { data: claimed } = await db
+      .from("member_notifications")
+      .update({ attempts: item.attempts + 1, sent_at: new Date().toISOString() })
+      .eq("id", item.id)
+      .is("sent_at", null)
+      .select("id");
+    if (!claimed?.length) continue;
+
+    const { data: subs } = await db.rpc("member_push_subscriptions", {
+      p_profile_id: item.profile_id,
+    });
+    const payload = JSON.stringify({ title: item.title, body: item.body, url: item.url });
+    const results = await Promise.allSettled(
+      (subs ?? []).map((r) =>
+        sendNotification(
+          { endpoint: r.endpoint, keys: { p256dh: r.p256dh, auth: r.auth } },
+          payload,
+          {
+            TTL: 60 * 60 * 24,
+          },
+        ),
+      ),
+    );
+    const gone: string[] = [];
+    results.forEach((res, i) => {
+      if (res.status === "fulfilled") sent++;
+      else {
+        const code = (res.reason as { statusCode?: number })?.statusCode;
+        if (code === 404 || code === 410) gone.push(subs![i].endpoint);
+      }
+    });
+    if (gone.length) await db.from("push_subscriptions").delete().in("endpoint", gone);
+  }
+  return sent;
 }

@@ -5,7 +5,9 @@ import { getTranslations } from "next-intl/server";
 import { ActionButton } from "@/components/admin/action-button";
 import { PageHeader } from "@/components/page-header";
 import { Composer } from "@/components/posts/composer";
-import { requirePermission } from "@/lib/auth";
+import { requireActiveMember } from "@/lib/auth";
+import { atLeast } from "@/lib/permissions";
+import { postablePrograms } from "@/lib/post-programs";
 import { toMytLocalInput } from "@/lib/text";
 import { createClient } from "@/lib/supabase/server";
 import { deletePost, setPostHidden } from "../actions";
@@ -16,19 +18,20 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function EditPostPage({ params }: PageProps<"/admin/posts/[id]">) {
-  await requirePermission("exco");
+  const member = await requireActiveMember();
   const { id } = await params;
   const [t, supabase] = await Promise.all([getTranslations("Composer"), createClient()]);
 
   const [{ data: post }, { data: canEdit }] = await Promise.all([
     supabase
       .from("posts")
-      .select("id, body, category, audience, pinned, status, publish_at, hidden")
+      .select("id, body, category, audience, program_id, pinned, status, publish_at, hidden")
       .eq("id", id)
       .maybeSingle(),
     supabase.rpc("can_edit_post", { p_post_id: id }),
   ]);
-  if (!post || !canEdit || post.audience === "program") notFound();
+  if (!post || !canEdit) notFound();
+  const programs = await postablePrograms(member.id, member.permission);
 
   const { data: media } = await supabase
     .from("post_media")
@@ -77,7 +80,8 @@ export default async function EditPostPage({ params }: PageProps<"/admin/posts/[
           id: post.id,
           body: post.body,
           category: post.category,
-          audience: post.audience === "exco" ? "exco" : "all",
+          audience: post.audience,
+          programId: post.program_id,
           pinned: post.pinned,
           status: post.status,
           publishAtLocal: toMytLocalInput(post.publish_at),
@@ -86,6 +90,8 @@ export default async function EditPostPage({ params }: PageProps<"/admin/posts/[
             return url ? [{ id: m.id, url }] : [];
           }),
         }}
+        programs={programs}
+        canPostToAll={atLeast(member.permission, "exco")}
       />
     </div>
   );

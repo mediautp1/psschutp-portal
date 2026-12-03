@@ -28,7 +28,8 @@ const postSchema = z
     id: z.uuid().optional(),
     body: z.string().trim().min(1).max(5000),
     category: z.enum(["latihan", "program", "persembahan", "makluman", "pencapaian"]),
-    audience: z.enum(["all", "exco"]),
+    audience: z.enum(["all", "exco", "program"]),
+    programId: z.uuid().optional(),
     pinned: z.boolean(),
     action: z.enum(["draft", "publish", "schedule"]),
     publishAt: z.iso.datetime({ offset: true }).optional(),
@@ -36,13 +37,15 @@ const postSchema = z
   })
   .refine((v) => v.action !== "schedule" || (v.publishAt && new Date(v.publishAt) > new Date()), {
     path: ["publishAt"],
-  });
+  })
+  .refine((v) => v.audience !== "program" || v.programId, { path: ["programId"] });
 
 export type SavePostResult = { ok: true; id: string } | { ok: false; error: string };
 
 export async function savePost(formData: FormData): Promise<SavePostResult> {
+  // Exco post to anyone; a Project Director only to their own program (RLS checks).
   const me = await getCurrentMember();
-  if (!atLeast(me?.permission, "exco")) return { ok: false, error: "notAllowed" };
+  if (!me || me.status !== "active") return { ok: false, error: "notAllowed" };
 
   let raw: unknown;
   try {
@@ -56,11 +59,19 @@ export async function savePost(formData: FormData): Promise<SavePostResult> {
     return { ok: false, error: scheduleProblem ? "scheduleInPast" : "invalid" };
   }
   const v = parsed.data;
+  if (v.audience !== "program" && !atLeast(me.permission, "exco"))
+    return { ok: false, error: "notAllowed" };
   const supabase = await createClient();
 
   // 1. Create (as a draft) or update the text and settings.
   let postId = v.id;
-  const fields = { body: v.body, category: v.category, audience: v.audience, pinned: v.pinned };
+  const fields = {
+    body: v.body,
+    category: v.category,
+    audience: v.audience,
+    program_id: v.audience === "program" ? v.programId! : null,
+    pinned: v.pinned,
+  };
   if (postId) {
     const { error, count } = await supabase
       .from("posts")
@@ -71,7 +82,7 @@ export async function savePost(formData: FormData): Promise<SavePostResult> {
   } else {
     const { data, error } = await supabase
       .from("posts")
-      .insert({ ...fields, author_id: me!.id, status: "draft" })
+      .insert({ ...fields, author_id: me.id, status: "draft" })
       .select("id")
       .single();
     if (error || !data) return { ok: false, error: errorKey(error) };

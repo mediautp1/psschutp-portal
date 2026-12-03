@@ -73,6 +73,12 @@ export const can = {
   /** Write announcements (exco and above; Project Directors for their program in Phase 4). */
   post: (p: PermissionLevel | null) => atLeast(p, "exco"),
   manualAdjustPoints: (p: PermissionLevel | null) => atLeast(p, "exco_admin"),
+  /** Create programs and pick their Project Director. */
+  managePrograms: (p: PermissionLevel | null) => atLeast(p, "exco"),
+  /** Record performances and participants (trainer, exco and above). */
+  recordPerformances: (p: PermissionLevel | null) => atLeast(p, "trainer"),
+  /** Approve programs and performances (never your own). */
+  approve: (p: PermissionLevel | null) => atLeast(p, "exco_admin"),
   /** Shows the "Admin" section in the navigation. */
   seeAdmin: (p: PermissionLevel | null) => atLeast(p, "exco") || canRunSessions(p),
 };

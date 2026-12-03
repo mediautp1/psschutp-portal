@@ -5,13 +5,17 @@ import { BottomNav, SidebarNav } from "@/components/app-shell/nav";
 import { MemberAvatar } from "@/components/member-avatar";
 import { photoUrl } from "@/lib/avatars";
 import { requireActiveMember } from "@/lib/auth";
+import { directsOpenProgram } from "@/lib/programs";
 
 // Layout for every signed-in page: sidebar on desktop, bottom tabs on phones.
 // requireActiveMember() sends signed-out, pending and not-yet-onboarded users away.
 export default async function AppLayout({ children }: LayoutProps<"/">) {
   const member = await requireActiveMember();
   const t = await getTranslations();
-  const photo = await photoUrl({ photo_path: member.photoPath, avatar_url: member.avatarUrl });
+  const [photo, isDirector] = await Promise.all([
+    photoUrl({ photo_path: member.photoPath, avatar_url: member.avatarUrl }),
+    directsOpenProgram(member.id),
+  ]);
 
   return (
     <div className="flex min-h-full flex-1">
@@ -28,7 +32,7 @@ export default async function AppLayout({ children }: LayoutProps<"/">) {
           <Image src="/logo.svg" alt="" width={36} height={36} />
           <span className="font-semibold">{t("Common.clubShort")}</span>
         </Link>
-        <SidebarNav permission={member.permission} />
+        <SidebarNav permission={member.permission} isDirector={isDirector} />
         <Link
           href="/profile"
           className="mt-auto flex items-center gap-3 rounded-lg p-2 hover:bg-muted"

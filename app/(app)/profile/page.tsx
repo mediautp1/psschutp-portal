@@ -14,6 +14,7 @@ import { photoUrl } from "@/lib/avatars";
 import { requireActiveMember } from "@/lib/auth";
 import { signOut } from "@/lib/auth-actions";
 import { can } from "@/lib/permissions";
+import { directsOpenProgram } from "@/lib/programs";
 import { formatMyPhone } from "@/lib/phone";
 import { createClient } from "@/lib/supabase/server";
 
@@ -32,21 +33,52 @@ export default async function ProfilePage() {
     createClient(),
   ]);
 
-  const [{ data: p }, { data: titles }] = await Promise.all([
-    supabase
-      .from("profiles")
-      .select(
-        "full_name, email, student_id, programme, year_of_study, phone, show_phone, emergency_name, emergency_phone, photo_path, avatar_url, joined_at, silat_levels(name)",
-      )
-      .eq("id", member.id)
-      .single(),
-    supabase
-      .from("title_assignments")
-      .select("titles(name_ms, name_en, display_order), terms!inner(is_current)")
-      .eq("profile_id", member.id)
-      .eq("terms.is_current", true),
-  ]);
+  const [{ data: p }, { data: titles }, { data: programRoles }, { data: performed }] =
+    await Promise.all([
+      supabase
+        .from("profiles")
+        .select(
+          "full_name, email, student_id, programme, year_of_study, phone, show_phone, emergency_name, emergency_phone, photo_path, avatar_url, joined_at, silat_levels(name)",
+        )
+        .eq("id", member.id)
+        .single(),
+      supabase
+        .from("title_assignments")
+        .select("titles(name_ms, name_en, display_order), terms!inner(is_current)")
+        .eq("profile_id", member.id)
+        .eq("terms.is_current", true),
+      // Contributions: approved programs and performances.
+      supabase
+        .from("program_roles")
+        .select("id, role_key, computed_points, programs!inner(name, start_date, status)")
+        .eq("profile_id", member.id)
+        .eq("programs.status", "approved"),
+      supabase
+        .from("performance_participants")
+        .select("id, part, computed_points, performances!inner(name, date, status, placing)")
+        .eq("profile_id", member.id)
+        .eq("performances.status", "approved"),
+    ]);
+  const contributions = [
+    ...(programRoles ?? []).map((r) => ({
+      id: r.id,
+      name: r.programs.name,
+      date: r.programs.start_date,
+      what: t("contribProgram"),
+      points: r.computed_points ?? 0,
+    })),
+    ...(performed ?? []).map((r) => ({
+      id: r.id,
+      name: r.performances.name,
+      date: r.performances.date,
+      what: r.performances.placing
+        ? t("contribPlacing", { place: r.performances.placing })
+        : t("contribPerformance"),
+      points: r.computed_points ?? 0,
+    })),
+  ].sort((a, b) => b.date.localeCompare(a.date));
   if (!p) return null;
+  const isDirector = await directsOpenProgram(member.id);
 
   const photo = await photoUrl(p);
   const titleNames = (titles ?? [])
@@ -116,12 +148,38 @@ export default async function ProfilePage() {
         </CardContent>
       </Card>
 
+      <Card>
+        <CardContent className="flex flex-col gap-3">
+          <h2 className="text-base font-semibold">{t("contributions")}</h2>
+          {contributions.length === 0 ? (
+            <p className="text-sm text-muted-foreground">{t("noContributions")}</p>
+          ) : (
+            <ul className="flex flex-col divide-y">
+              {contributions.map((c) => (
+                <li key={c.id} className="flex items-center justify-between gap-3 py-2">
+                  <div className="flex min-w-0 flex-col">
+                    <span className="truncate">{c.name}</span>
+                    <span className="text-sm text-muted-foreground">
+                      {c.what} ·{" "}
+                      {format.dateTime(new Date(`${c.date}T00:00:00+08:00`), {
+                        dateStyle: "medium",
+                      })}
+                    </span>
+                  </div>
+                  <span className="shrink-0 font-semibold text-primary">+{c.points}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+        </CardContent>
+      </Card>
+
       <NotificationsCard />
 
-      {can.seeAdmin(member.permission) ? (
+      {can.seeAdmin(member.permission) || isDirector ? (
         <section className="flex flex-col gap-3 lg:hidden">
           <h2 className="text-base font-semibold">{t("admin")}</h2>
-          <AdminLinks permission={member.permission} />
+          <AdminLinks permission={member.permission} isDirector={isDirector} />
         </section>
       ) : null}
 

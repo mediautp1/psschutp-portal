@@ -99,7 +99,19 @@
     "commentLength": "Komen mesti antara 1 hingga 1,000 aksara.",
     "tooManyPhotos": "Maksimum 10 gambar bagi setiap pengumuman.",
     "scheduleInPast": "Pilih masa terbit yang akan datang.",
-    "postEmpty": "Tulis sesuatu dahulu."
+    "postEmpty": "Tulis sesuatu dahulu.",
+    "directorRequired": "Sila pilih Pengarah Program.",
+    "program_locked": "Program ini sudah dihantar atau diluluskan dan tidak boleh diubah.",
+    "director_row_locked": "Peranan Pengarah Program hanya boleh diubah oleh pelulus.",
+    "invalid_role": "Peranan ini bukan peranan program.",
+    "member_not_active": "Ahli ini tidak aktif.",
+    "not_editable": "Ia sudah dihantar dan tidak boleh diubah lagi.",
+    "not_submitted": "Ia tidak sedang menunggu kelulusan.",
+    "not_approved": "Ia belum diluluskan.",
+    "cannot_approve_own": "Anda tidak boleh meluluskan program atau persembahan anda sendiri.",
+    "no_participants": "Tambah sekurang-kurangnya seorang peserta dahulu.",
+    "performance_locked": "Persembahan ini sudah dihantar atau diluluskan dan tidak boleh diubah.",
+    "too_many_photos": "Terlalu banyak gambar."
   },
   "Nav": {
     "main": "Navigasi utama",
@@ -114,7 +126,10 @@
     "terms": "Sesi",
     "skip": "Langkau ke kandungan",
     "sessions": "Sesi kelas",
-    "posts": "Pengumuman"
+    "posts": "Pengumuman",
+    "approvals": "Kelulusan",
+    "programs": "Program",
+    "performances": "Persembahan"
   },
   "Home": {
     "welcome": "Selamat datang, {name}",
@@ -133,7 +148,12 @@
     "emergency": "Kenalan kecemasan",
     "memberSince": "Ahli sejak",
     "admin": "Admin",
-    "signOut": "Log keluar"
+    "signOut": "Log keluar",
+    "contributions": "Sumbangan",
+    "noContributions": "Belum ada program atau persembahan yang diluluskan.",
+    "contribProgram": "Program",
+    "contribPerformance": "Persembahan",
+    "contribPlacing": "Persembahan · tempat ke-{place}"
   },
   "Levels": {
     "viewer": "Pemerhati",
@@ -165,7 +185,9 @@
     "rejected": "Pendaftaran ditolak",
     "rejectTitle": "Tolak pendaftaran ini?",
     "rejectBody": "Akaun {email} akan dipadam. Mereka boleh mendaftar semula kemudian.",
-    "open": "Buka {name}"
+    "open": "Buka {name}",
+    "exportMembers": "Muat turun senarai ahli (CSV)",
+    "exportPoints": "Muat turun rekod mata (CSV)"
   },
   "MemberAdmin": {
     "title": "Butiran ahli",
@@ -343,7 +365,9 @@
     "thresholdHint": "Kehadiran sesi semasa, paling rendah dahulu. Merah = di bawah {threshold}%.",
     "memberCounts": "{held} sesi · {present} hadir · {late} lewat · {excused} dikecualikan · {absent} tidak hadir",
     "noSessionsYet": "Belum ada sesi",
-    "whatsapp": "WhatsApp {name}"
+    "whatsapp": "WhatsApp {name}",
+    "exportAttendance": "Muat turun kehadiran (CSV)",
+    "exportSessions": "Muat turun sesi (CSV)"
   },
   "Points": {
     "title": "Mata",
@@ -359,7 +383,6 @@
       "manual": "Pelarasan exco",
       "reversal": "Pembetulan"
     },
-    "leaderboardSoon": "Papan pendahulu dan penyata mata akan datang tidak lama lagi.",
     "history": "Sejarah mata",
     "filter": "Tapis mengikut sumber",
     "all": "Semua",
@@ -370,7 +393,9 @@
     "pages": "Halaman",
     "newer": "Lebih baharu",
     "older": "Lebih lama",
-    "pageOf": "Halaman {page} / {pages}"
+    "pageOf": "Halaman {page} / {pages}",
+    "leaderboard": "Papan pendahulu",
+    "statement": "Muat turun penyata mata (PDF)"
   },
   "PostCategory": {
     "latihan": "Latihan",
@@ -453,7 +478,10 @@
     "delete": "Padam",
     "deleted": "Pengumuman dipadam",
     "deleteTitle": "Padam pengumuman ini?",
-    "deleteBody": "Teks, gambar, reaksi dan komennya akan dipadam selama-lamanya."
+    "deleteBody": "Teks, gambar, reaksi dan komennya akan dipadam selama-lamanya.",
+    "audienceProgram": "Ahli program sahaja",
+    "program": "Program",
+    "chooseProgram": "Pilih program"
   },
   "PostsAdmin": {
     "title": "Pengumuman",
@@ -476,7 +504,8 @@
     "sections": "Bahagian",
     "tab": {
       "org": "Carta organisasi",
-      "directory": "Direktori ahli"
+      "directory": "Direktori ahli",
+      "performances": "Persembahan"
     },
     "noTerm": "Belum ada sesi.",
     "noTitles": "Belum ada jawatan untuk sesi ini.",
@@ -488,7 +517,9 @@
     "search": "Cari nama atau program",
     "count": "{count} ahli aktif",
     "noMembers": "Tiada ahli dijumpai.",
-    "year": "Tahun {year}"
+    "year": "Tahun {year}",
+    "noPerformances": "Belum ada persembahan yang diluluskan.",
+    "performers": "Peserta: {names}"
   },
   "Pwa": {
     "title": "Notifikasi & aplikasi",
@@ -504,5 +535,214 @@
     "iosNeedsInstall": "Di iPhone, tambah portal ke Skrin Utama dahulu (Kongsi → Tambah ke Skrin Utama), kemudian buka dari ikon untuk menghidupkan notifikasi.",
     "install": "Pasang aplikasi",
     "installHint": "Pasang portal di skrin utama: buka menu pelayar dan pilih \"Tambah ke Skrin Utama\" atau \"Pasang aplikasi\"."
+  },
+  "MemberPicker": {
+    "search": "Cari nama atau program",
+    "none": "Tiada ahli dijumpai."
+  },
+  "ReviewStatus": {
+    "planning": "Perancangan",
+    "active": "Sedang disediakan",
+    "submitted": "Menunggu kelulusan",
+    "approved": "Diluluskan",
+    "rejected": "Ditolak"
+  },
+  "Programs": {
+    "title": "Program",
+    "descriptionExco": "Cipta program, pilih Pengarah Program, dan semak sumbangan ahli.",
+    "descriptionPd": "Program yang anda arahkan. Senaraikan penyumbang dan hantar untuk kelulusan.",
+    "new": "Program baharu",
+    "exportCsv": "Muat turun CSV",
+    "empty": "Belum ada program.",
+    "pd": "Pengarah",
+    "year": "Tahun {year}",
+    "program": "Program",
+    "back": "Kembali ke Program",
+    "name": "Nama program",
+    "start": "Tarikh mula",
+    "end": "Tarikh tamat",
+    "description": "Penerangan",
+    "director": "Pengarah Program",
+    "chooseDirector": "Pilih Pengarah",
+    "changeDirector": "Tukar Pengarah",
+    "save": "Simpan",
+    "saved": "Program disimpan",
+    "reviewNote": "Catatan pelulus",
+    "submit": "Hantar untuk kelulusan",
+    "submitted": "Dihantar untuk kelulusan",
+    "submitTitle": "Hantar untuk kelulusan?",
+    "submitBody": "Selepas dihantar, senarai penyumbang dikunci sehingga pelulus memulangkannya.",
+    "review": "Semak",
+    "postToProgram": "Hantar pengumuman kepada ahli program",
+    "editDetails": "Ubah butiran",
+    "reverse": "Tarik balik mata",
+    "reverseTitle": "Tarik balik mata program ini?",
+    "reverseBody": "Semua mata program ini ditarik balik (dengan rekod pembetulan) dan program dipulangkan kepada Pengarah untuk dibetulkan.",
+    "reversed": "Mata ditarik balik",
+    "reason": "Sebab",
+    "delete": "Padam program",
+    "deleted": "Program dipadam",
+    "deleteTitle": "Padam program ini?",
+    "deleteBody": "Program dan senarai penyumbangnya akan dipadam.",
+    "contributors": "Penyumbang",
+    "contributorsHint": "Tambah setiap orang yang membantu, pilih peranan dan tahap usaha. Mata dikira secara langsung dan hanya diberi selepas diluluskan.",
+    "role": "Peranan",
+    "effort": "Usaha",
+    "effortLevel": {
+      "below": "Kurang (−)",
+      "met": "Memuaskan",
+      "exceeded": "Cemerlang (+)"
+    },
+    "effortFor": "Usaha {name}",
+    "note": "Catatan",
+    "notePlaceholder": "Catatan (pilihan)",
+    "directorRowHint": "Peranan dan usaha Pengarah ditetapkan oleh pelulus.",
+    "pointsFor": "Mata untuk {name}",
+    "remove": "Buang {name}",
+    "addPerson": "Tambah penyumbang",
+    "total": "{count} orang · {points} mata"
+  },
+  "Approvals": {
+    "title": "Kelulusan",
+    "description": "Program dan persembahan yang menunggu kelulusan anda.",
+    "emptyTitle": "Tiada yang menunggu",
+    "emptyBody": "Semua sudah disemak. Bagus!",
+    "kind": {
+      "program": "Program",
+      "performance": "Persembahan"
+    },
+    "submittedAt": "dihantar {date}",
+    "back": "Kembali ke Kelulusan",
+    "reviewProgram": "Semak program",
+    "reviewPerformance": "Semak persembahan",
+    "pointsToPost": "Mata yang akan diberi: {points}",
+    "bonus": "bonus kedudukan +{points}",
+    "notWaiting": "Ini tidak lagi menunggu kelulusan.",
+    "ownSubmission": "Anda tidak boleh meluluskan ini kerana anda penghantar atau pengarahnya. Minta exco admin lain menyemaknya.",
+    "noteRequired": "Catatan (wajib)",
+    "noteOptional": "Catatan (pilihan)",
+    "approve": "Luluskan",
+    "approveTitle": "Luluskan dan beri mata?",
+    "approveBody": "Mata akan dimasukkan ke rekod setiap ahli dan mereka akan dimaklumkan.",
+    "approved": "Diluluskan, mata diberi",
+    "return": "Pulangkan",
+    "returnTitle": "Pulangkan untuk dibetulkan?",
+    "returnBody": "Ia akan dibuka semula untuk diubah. Terangkan apa yang perlu dibetulkan.",
+    "returned": "Dipulangkan",
+    "reject": "Tolak",
+    "rejectTitle": "Tolak sepenuhnya?",
+    "rejectBody": "Tiada mata akan diberi dan ia tidak boleh dihantar semula.",
+    "rejected": "Ditolak"
+  },
+  "Performances": {
+    "title": "Persembahan",
+    "description": "Rekod persembahan, peserta dan gambar. Mata diberi selepas diluluskan.",
+    "new": "Persembahan baharu",
+    "create": "Cipta",
+    "created": "Persembahan dicipta",
+    "exportCsv": "Muat turun CSV",
+    "empty": "Belum ada persembahan.",
+    "performance": "Persembahan",
+    "back": "Kembali ke Persembahan",
+    "year": "Tahun {year}",
+    "name": "Nama persembahan",
+    "date": "Tarikh",
+    "type": "Jenis",
+    "typeName": {
+      "rasmi": "Rasmi",
+      "pertandingan": "Pertandingan",
+      "demonstrasi": "Demonstrasi",
+      "kebudayaan": "Kebudayaan"
+    },
+    "venue": "Tempat",
+    "organiser": "Penganjur",
+    "placing": "Kedudukan",
+    "noPlacing": "Tiada",
+    "place": {
+      "1": "Johan",
+      "2": "Naib johan",
+      "3": "Tempat ketiga"
+    },
+    "reviewNote": "Catatan pelulus",
+    "submit": "Hantar untuk kelulusan",
+    "submitted": "Dihantar untuk kelulusan",
+    "submitTitle": "Hantar untuk kelulusan?",
+    "submitBody": "Selepas dihantar, butiran dan peserta dikunci. Gambar masih boleh ditambah.",
+    "edit": "Ubah butiran",
+    "save": "Simpan",
+    "saved": "Persembahan disimpan",
+    "review": "Semak",
+    "reverse": "Tarik balik mata",
+    "reverseTitle": "Tarik balik mata persembahan ini?",
+    "reverseBody": "Semua mata (termasuk bonus kedudukan) ditarik balik dan persembahan dibuka semula untuk dibetulkan.",
+    "reversed": "Mata ditarik balik",
+    "reason": "Sebab",
+    "delete": "Padam persembahan",
+    "deleted": "Persembahan dipadam",
+    "deleteTitle": "Padam persembahan ini?",
+    "deleteBody": "Persembahan, peserta dan gambarnya akan dipadam.",
+    "participants": "Peserta",
+    "noParticipants": "Belum ada peserta.",
+    "part": {
+      "lead": "Utama",
+      "performer": "Pemain",
+      "reserve": "Simpanan",
+      "crew": "Krew"
+    },
+    "partFor": "Bahagian {name}",
+    "remove": "Buang {name}",
+    "addParticipant": "Tambah peserta",
+    "photos": "Gambar",
+    "addPhotos": "Tambah",
+    "removePhoto": "Buang gambar {n}"
+  },
+  "Leaderboard": {
+    "title": "Papan pendahulu",
+    "back": "Kembali ke Mata",
+    "thisTerm": "Sesi ini",
+    "allTime": "Keseluruhan",
+    "scope": "Tempoh",
+    "year": "Tahun pengajian",
+    "yearN": "Tahun {year}",
+    "allYears": "Semua tahun",
+    "empty": "Belum ada mata untuk paparan ini.",
+    "anonymous": "Ahli",
+    "you": "anda",
+    "hideMe": "Sembunyikan nama saya",
+    "hideMeHint": "Anda masih disenaraikan tetapi sebagai \"Ahli\" tanpa nama dan gambar. Anda sentiasa melihat kedudukan sendiri."
+  },
+  "Statement": {
+    "title": "Penyata Mata",
+    "name": "Nama",
+    "studentId": "No. pelajar",
+    "programme": "Program",
+    "year": "Tahun {year}",
+    "term": "Sesi",
+    "termTotal": "Mata sesi ini",
+    "lifetimeTotal": "Mata keseluruhan",
+    "date": "Tarikh",
+    "entry": "Butiran",
+    "source": "Sumber",
+    "points": "Mata",
+    "noEntries": "Tiada rekod mata.",
+    "generated": "Dijana pada {date}",
+    "signedBy": "{name}",
+    "secretary": "Setiausaha, PSSCHUTP",
+    "verifyHint": "Imbas kod QR untuk mengesahkan penyata ini adalah tulen."
+  },
+  "Verify": {
+    "title": "Pengesahan penyata",
+    "club": "Persatuan Seni Silat Cekak Hanafi UTP",
+    "genuine": "Penyata ini tulen",
+    "name": "Nama",
+    "term": "Sesi",
+    "termTotal": "Mata sesi",
+    "lifetimeTotal": "Mata keseluruhan",
+    "entries": "Bilangan rekod",
+    "signedBy": "Ditandatangani",
+    "generated": "Dijana",
+    "compare": "Pastikan butiran ini sama dengan penyata yang anda pegang.",
+    "notFound": "Penyata tidak dijumpai",
+    "notFoundBody": "Kod ini tidak sepadan dengan mana-mana penyata yang dikeluarkan oleh PSSCHUTP."
   }
 }

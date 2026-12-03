@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Search } from "lucide-react";
-import { getLocale, getTranslations } from "next-intl/server";
+import { Medal, Search } from "lucide-react";
+import { getFormatter, getLocale, getTranslations } from "next-intl/server";
 import { ContactButtons } from "@/components/club/contact-buttons";
+import { ImageGrid } from "@/components/feed/image-grid";
 import { MemberAvatar } from "@/components/member-avatar";
 import { PageHeader } from "@/components/page-header";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { photoUrls } from "@/lib/avatars";
 import { requireActiveMember } from "@/lib/auth";
+import { loadPerformanceDetails } from "@/lib/performance-data";
 import { buildOrgChart, type OrgNode } from "@/lib/org-chart";
 import { createClient } from "@/lib/supabase/server";
 import { cn } from "@/lib/utils";
@@ -18,7 +20,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: t("club") };
 }
 
-const TABS = ["org", "directory"] as const;
+const TABS = ["org", "directory", "performances"] as const;
 type Tab = (typeof TABS)[number];
 type Person = {
   id: string;
@@ -55,8 +57,10 @@ export default async function ClubPage({ searchParams }: PageProps<"/club">) {
       </nav>
       {tab === "org" ? (
         <OrgChart termParam={typeof sp.term === "string" ? sp.term : undefined} />
-      ) : (
+      ) : tab === "directory" ? (
         <Directory q={typeof sp.q === "string" ? sp.q.trim() : ""} />
+      ) : (
+        <Portfolio />
       )}
     </>
   );
@@ -306,6 +310,59 @@ async function Directory({ q }: { q: string }) {
         </Card>
       )}
     </div>
+  );
+}
+
+// ---------------------------------------------------------------------------
+// Performance portfolio: approved performances with photos
+// ---------------------------------------------------------------------------
+async function Portfolio() {
+  const [t, tp, format, supabase] = await Promise.all([
+    getTranslations("Club"),
+    getTranslations("Performances"),
+    getFormatter(),
+    createClient(),
+  ]);
+  const { data: perfs } = await supabase
+    .from("performances")
+    .select("id, name, date, venue, organiser, type, placing")
+    .eq("status", "approved")
+    .order("date", { ascending: false })
+    .limit(30);
+  if (!perfs || perfs.length === 0) return <EmptyCard text={t("noPerformances")} />;
+  const details = await Promise.all(perfs.map((p) => loadPerformanceDetails(p.id)));
+
+  return (
+    <ul className="flex flex-col gap-4">
+      {perfs.map((p, i) => (
+        <li key={p.id}>
+          <Card>
+            <CardContent className="flex flex-col gap-3">
+              <div className="flex items-start justify-between gap-3">
+                <div className="flex flex-col gap-1">
+                  <h3 className="text-base font-semibold">{p.name}</h3>
+                  <p className="text-sm text-muted-foreground">
+                    {format.dateTime(new Date(`${p.date}T00:00:00+08:00`), { dateStyle: "medium" })}{" "}
+                    · {tp(`typeName.${p.type}`)}
+                    {p.venue ? ` · ${p.venue}` : ""}
+                  </p>
+                </div>
+                {p.placing ? (
+                  <span className="flex shrink-0 items-center gap-1 rounded-full bg-gold px-3 py-1 text-sm font-semibold text-gold-foreground">
+                    <Medal className="size-4" aria-hidden />
+                    {tp(`place.${p.placing}`)}
+                  </span>
+                ) : null}
+              </div>
+              <ImageGrid photos={details[i].photos} />
+              <p className="text-sm text-muted-foreground">
+                {t("performers", { names: details[i].participants.map((x) => x.name).join(", ") })}
+              </p>
+            </CardContent>
+          </Card>
+        </li>
+      ))}
+    </ul>
   );
 }
 

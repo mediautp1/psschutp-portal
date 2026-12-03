@@ -51,7 +51,8 @@ export type ComposerInitial = {
   id?: string;
   body: string;
   category: (typeof CATEGORIES)[number];
-  audience: "all" | "exco";
+  audience: "all" | "exco" | "program";
+  programId: string | null;
   pinned: boolean;
   status: "draft" | "scheduled" | "published";
   /** "YYYY-MM-DDTHH:mm" in Malaysia time, for scheduled posts. */
@@ -65,7 +66,17 @@ const mytToIso = (local: string) => `${local}:00+08:00`;
 // Announcement composer: markdown text with preview, up to 10 photos
 // (compressed in the browser, reorder, remove), category, audience, pin, and
 // save as draft / schedule / publish.
-export function Composer({ initial }: { initial: ComposerInitial }) {
+export function Composer({
+  initial,
+  programs,
+  canPostToAll,
+}: {
+  initial: ComposerInitial;
+  /** Programs this person may post to (exco: all open ones; director: their own). */
+  programs: { id: string; name: string }[];
+  /** Exco and above may post to everyone / exco; a director only to their program. */
+  canPostToAll: boolean;
+}) {
   const t = useTranslations("Composer");
   const tc = useTranslations("PostCategory");
   const te = useTranslations("Errors");
@@ -73,6 +84,7 @@ export function Composer({ initial }: { initial: ComposerInitial }) {
   const [body, setBody] = useState(initial.body);
   const [category, setCategory] = useState(initial.category);
   const [audience, setAudience] = useState(initial.audience);
+  const [programId, setProgramId] = useState(initial.programId ?? programs[0]?.id ?? "");
   const [pinned, setPinned] = useState(initial.pinned);
   const [publishAt, setPublishAt] = useState(initial.publishAtLocal);
   const [preview, setPreview] = useState(false);
@@ -154,6 +166,7 @@ export function Composer({ initial }: { initial: ComposerInitial }) {
         body,
         category,
         audience,
+        programId: audience === "program" ? programId : undefined,
         pinned,
         action,
         publishAt: action === "schedule" ? mytToIso(publishAt) : undefined,
@@ -304,12 +317,37 @@ export function Composer({ initial }: { initial: ComposerInitial }) {
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="all">{t("audienceAll")}</SelectItem>
-              <SelectItem value="exco">{t("audienceExco")}</SelectItem>
+              {canPostToAll ? (
+                <>
+                  <SelectItem value="all">{t("audienceAll")}</SelectItem>
+                  <SelectItem value="exco">{t("audienceExco")}</SelectItem>
+                </>
+              ) : null}
+              {programs.length ? (
+                <SelectItem value="program">{t("audienceProgram")}</SelectItem>
+              ) : null}
             </SelectContent>
           </Select>
         </div>
       </div>
+
+      {audience === "program" ? (
+        <div className="flex flex-col gap-2">
+          <Label htmlFor="program">{t("program")}</Label>
+          <Select value={programId} onValueChange={setProgramId}>
+            <SelectTrigger id="program" className="w-full">
+              <SelectValue placeholder={t("chooseProgram")} />
+            </SelectTrigger>
+            <SelectContent>
+              {programs.map((p) => (
+                <SelectItem key={p.id} value={p.id}>
+                  {p.name}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </div>
+      ) : null}
 
       <div className="flex items-center justify-between gap-4">
         <div className="flex flex-col gap-1">

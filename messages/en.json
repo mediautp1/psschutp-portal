@@ -99,7 +99,19 @@
     "commentLength": "Comments must be 1 to 1,000 characters.",
     "tooManyPhotos": "At most 10 photos per announcement.",
     "scheduleInPast": "Choose a publish time in the future.",
-    "postEmpty": "Write something first."
+    "postEmpty": "Write something first.",
+    "directorRequired": "Please choose the Project Director.",
+    "program_locked": "This programme has been submitted or approved and can't be changed.",
+    "director_row_locked": "Only the approver can change the Project Director's own role.",
+    "invalid_role": "That isn't a programme role.",
+    "member_not_active": "This member isn't active.",
+    "not_editable": "It has been submitted and can't be changed any more.",
+    "not_submitted": "It isn't waiting for approval.",
+    "not_approved": "It hasn't been approved.",
+    "cannot_approve_own": "You can't approve your own programme or performance.",
+    "no_participants": "Add at least one participant first.",
+    "performance_locked": "This performance has been submitted or approved and can't be changed.",
+    "too_many_photos": "Too many photos."
   },
   "Nav": {
     "main": "Main navigation",
@@ -114,7 +126,10 @@
     "terms": "Terms",
     "skip": "Skip to content",
     "sessions": "Class sessions",
-    "posts": "Announcements"
+    "posts": "Announcements",
+    "approvals": "Approvals",
+    "programs": "Programmes",
+    "performances": "Performances"
   },
   "Home": {
     "welcome": "Welcome, {name}",
@@ -133,7 +148,12 @@
     "emergency": "Emergency contact",
     "memberSince": "Member since",
     "admin": "Admin",
-    "signOut": "Sign out"
+    "signOut": "Sign out",
+    "contributions": "Contributions",
+    "noContributions": "No approved programmes or performances yet.",
+    "contribProgram": "Programme",
+    "contribPerformance": "Performance",
+    "contribPlacing": "Performance · place {place}"
   },
   "Levels": {
     "viewer": "Viewer",
@@ -165,7 +185,9 @@
     "rejected": "Sign-up rejected",
     "rejectTitle": "Reject this sign-up?",
     "rejectBody": "The account {email} will be deleted. They can sign up again later.",
-    "open": "Open {name}"
+    "open": "Open {name}",
+    "exportMembers": "Download member list (CSV)",
+    "exportPoints": "Download points records (CSV)"
   },
   "MemberAdmin": {
     "title": "Member details",
@@ -343,7 +365,9 @@
     "thresholdHint": "This term's attendance, lowest first. Red = below {threshold}%.",
     "memberCounts": "{held, plural, one {# session} other {# sessions}} · {present} present · {late} late · {excused} excused · {absent} absent",
     "noSessionsYet": "No sessions yet",
-    "whatsapp": "WhatsApp {name}"
+    "whatsapp": "WhatsApp {name}",
+    "exportAttendance": "Download attendance (CSV)",
+    "exportSessions": "Download sessions (CSV)"
   },
   "Points": {
     "title": "Points",
@@ -359,7 +383,6 @@
       "manual": "Exco adjustment",
       "reversal": "Correction"
     },
-    "leaderboardSoon": "The leaderboard and points statement are coming soon.",
     "history": "Points history",
     "filter": "Filter by source",
     "all": "All",
@@ -370,7 +393,9 @@
     "pages": "Pages",
     "newer": "Newer",
     "older": "Older",
-    "pageOf": "Page {page} of {pages}"
+    "pageOf": "Page {page} of {pages}",
+    "leaderboard": "Leaderboard",
+    "statement": "Download points statement (PDF)"
   },
   "PostCategory": {
     "latihan": "Training",
@@ -453,7 +478,10 @@
     "delete": "Delete",
     "deleted": "Announcement deleted",
     "deleteTitle": "Delete this announcement?",
-    "deleteBody": "Its text, photos, reactions and comments will be deleted for good."
+    "deleteBody": "Its text, photos, reactions and comments will be deleted for good.",
+    "audienceProgram": "Programme members only",
+    "program": "Programme",
+    "chooseProgram": "Choose a programme"
   },
   "PostsAdmin": {
     "title": "Announcements",
@@ -476,7 +504,8 @@
     "sections": "Sections",
     "tab": {
       "org": "Org chart",
-      "directory": "Member directory"
+      "directory": "Member directory",
+      "performances": "Performances"
     },
     "noTerm": "No term yet.",
     "noTitles": "No titles for this term yet.",
@@ -488,7 +517,9 @@
     "search": "Search name or programme",
     "count": "{count, plural, one {# active member} other {# active members}}",
     "noMembers": "No members found.",
-    "year": "Year {year}"
+    "year": "Year {year}",
+    "noPerformances": "No approved performances yet.",
+    "performers": "Performers: {names}"
   },
   "Pwa": {
     "title": "Notifications & app",
@@ -504,5 +535,214 @@
     "iosNeedsInstall": "On iPhone, add the portal to your Home Screen first (Share → Add to Home Screen), then open it from the icon to turn on notifications.",
     "install": "Install app",
     "installHint": "Install the portal on your home screen: open the browser menu and choose \"Add to Home Screen\" or \"Install app\"."
+  },
+  "MemberPicker": {
+    "search": "Search name or programme",
+    "none": "No members found."
+  },
+  "ReviewStatus": {
+    "planning": "Planning",
+    "active": "In progress",
+    "submitted": "Awaiting approval",
+    "approved": "Approved",
+    "rejected": "Rejected"
+  },
+  "Programs": {
+    "title": "Programmes",
+    "descriptionExco": "Create programmes, choose the Project Director and review contributions.",
+    "descriptionPd": "Programmes you direct. List the contributors and submit for approval.",
+    "new": "New programme",
+    "exportCsv": "Download CSV",
+    "empty": "No programmes yet.",
+    "pd": "Director",
+    "year": "Year {year}",
+    "program": "Programme",
+    "back": "Back to Programmes",
+    "name": "Programme name",
+    "start": "Start date",
+    "end": "End date",
+    "description": "Description",
+    "director": "Project Director",
+    "chooseDirector": "Choose Director",
+    "changeDirector": "Change Director",
+    "save": "Save",
+    "saved": "Programme saved",
+    "reviewNote": "Approver's note",
+    "submit": "Submit for approval",
+    "submitted": "Submitted for approval",
+    "submitTitle": "Submit for approval?",
+    "submitBody": "Once submitted, the contributor list is locked until the approver sends it back.",
+    "review": "Review",
+    "postToProgram": "Post to programme members",
+    "editDetails": "Edit details",
+    "reverse": "Reverse points",
+    "reverseTitle": "Reverse this programme's points?",
+    "reverseBody": "All of its points are taken back (with correction entries) and the programme returns to the Director to fix.",
+    "reversed": "Points reversed",
+    "reason": "Reason",
+    "delete": "Delete programme",
+    "deleted": "Programme deleted",
+    "deleteTitle": "Delete this programme?",
+    "deleteBody": "The programme and its contributor list will be deleted.",
+    "contributors": "Contributors",
+    "contributorsHint": "Add everyone who helped, choose their role and effort. Points update live and are only given after approval.",
+    "role": "Role",
+    "effort": "Effort",
+    "effortLevel": {
+      "below": "Below (−)",
+      "met": "Met",
+      "exceeded": "Exceeded (+)"
+    },
+    "effortFor": "Effort for {name}",
+    "note": "Note",
+    "notePlaceholder": "Note (optional)",
+    "directorRowHint": "The Director's role and effort are set by the approver.",
+    "pointsFor": "Points for {name}",
+    "remove": "Remove {name}",
+    "addPerson": "Add contributor",
+    "total": "{count, plural, one {# person} other {# people}} · {points} points"
+  },
+  "Approvals": {
+    "title": "Approvals",
+    "description": "Programmes and performances waiting for your approval.",
+    "emptyTitle": "Nothing waiting",
+    "emptyBody": "Everything has been reviewed. Nice!",
+    "kind": {
+      "program": "Programme",
+      "performance": "Performance"
+    },
+    "submittedAt": "submitted {date}",
+    "back": "Back to Approvals",
+    "reviewProgram": "Review programme",
+    "reviewPerformance": "Review performance",
+    "pointsToPost": "Points to be given: {points}",
+    "bonus": "placing bonus +{points}",
+    "notWaiting": "This is no longer waiting for approval.",
+    "ownSubmission": "You can't approve this because you submitted or direct it. Ask another exco admin to review it.",
+    "noteRequired": "Note (required)",
+    "noteOptional": "Note (optional)",
+    "approve": "Approve",
+    "approveTitle": "Approve and give points?",
+    "approveBody": "Points will be added to each member's record and they'll be notified.",
+    "approved": "Approved, points given",
+    "return": "Send back",
+    "returnTitle": "Send back to fix?",
+    "returnBody": "It will be opened again for changes. Explain what needs fixing.",
+    "returned": "Sent back",
+    "reject": "Reject",
+    "rejectTitle": "Reject completely?",
+    "rejectBody": "No points will be given and it can't be submitted again.",
+    "rejected": "Rejected"
+  },
+  "Performances": {
+    "title": "Performances",
+    "description": "Record performances, participants and photos. Points are given after approval.",
+    "new": "New performance",
+    "create": "Create",
+    "created": "Performance created",
+    "exportCsv": "Download CSV",
+    "empty": "No performances yet.",
+    "performance": "Performance",
+    "back": "Back to Performances",
+    "year": "Year {year}",
+    "name": "Performance name",
+    "date": "Date",
+    "type": "Type",
+    "typeName": {
+      "rasmi": "Official",
+      "pertandingan": "Competition",
+      "demonstrasi": "Demonstration",
+      "kebudayaan": "Cultural"
+    },
+    "venue": "Venue",
+    "organiser": "Organiser",
+    "placing": "Placing",
+    "noPlacing": "None",
+    "place": {
+      "1": "1st place",
+      "2": "2nd place",
+      "3": "3rd place"
+    },
+    "reviewNote": "Approver's note",
+    "submit": "Submit for approval",
+    "submitted": "Submitted for approval",
+    "submitTitle": "Submit for approval?",
+    "submitBody": "Once submitted, details and participants are locked. Photos can still be added.",
+    "edit": "Edit details",
+    "save": "Save",
+    "saved": "Performance saved",
+    "review": "Review",
+    "reverse": "Reverse points",
+    "reverseTitle": "Reverse this performance's points?",
+    "reverseBody": "All its points (including placing bonuses) are taken back and the performance opens again for fixing.",
+    "reversed": "Points reversed",
+    "reason": "Reason",
+    "delete": "Delete performance",
+    "deleted": "Performance deleted",
+    "deleteTitle": "Delete this performance?",
+    "deleteBody": "The performance, its participants and photos will be deleted.",
+    "participants": "Participants",
+    "noParticipants": "No participants yet.",
+    "part": {
+      "lead": "Lead",
+      "performer": "Performer",
+      "reserve": "Reserve",
+      "crew": "Crew"
+    },
+    "partFor": "Part for {name}",
+    "remove": "Remove {name}",
+    "addParticipant": "Add participant",
+    "photos": "Photos",
+    "addPhotos": "Add",
+    "removePhoto": "Remove photo {n}"
+  },
+  "Leaderboard": {
+    "title": "Leaderboard",
+    "back": "Back to Points",
+    "thisTerm": "This term",
+    "allTime": "All time",
+    "scope": "Period",
+    "year": "Year of study",
+    "yearN": "Year {year}",
+    "allYears": "All years",
+    "empty": "No points yet for this view.",
+    "anonymous": "Member",
+    "you": "you",
+    "hideMe": "Hide my name",
+    "hideMeHint": "You're still ranked, but shown as \"Member\" without name or photo. You always see your own position."
+  },
+  "Statement": {
+    "title": "Points Statement",
+    "name": "Name",
+    "studentId": "Student ID",
+    "programme": "Programme",
+    "year": "Year {year}",
+    "term": "Term",
+    "termTotal": "Points this term",
+    "lifetimeTotal": "Points all time",
+    "date": "Date",
+    "entry": "Entry",
+    "source": "Source",
+    "points": "Points",
+    "noEntries": "No points entries.",
+    "generated": "Generated on {date}",
+    "signedBy": "{name}",
+    "secretary": "Secretary, PSSCHUTP",
+    "verifyHint": "Scan the QR code to verify that this statement is genuine."
+  },
+  "Verify": {
+    "title": "Statement verification",
+    "club": "Persatuan Seni Silat Cekak Hanafi UTP",
+    "genuine": "This statement is genuine",
+    "name": "Name",
+    "term": "Term",
+    "termTotal": "Term points",
+    "lifetimeTotal": "All-time points",
+    "entries": "Number of entries",
+    "signedBy": "Signed by",
+    "generated": "Generated",
+    "compare": "Make sure these details match the statement you're holding.",
+    "notFound": "Statement not found",
+    "notFoundBody": "This code doesn't match any statement issued by PSSCHUTP."
   }
 }
