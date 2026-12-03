@@ -25,7 +25,7 @@ Working rules:
 
 A mobile-first web app (installable PWA) where club members:
 
-- sign in with their **UTP Microsoft account** or **Google**, with no passwords or registration form;
+- sign in with their **Google account** (Gmail), with no passwords or registration form (Microsoft sign-in deferred, see `docs/DECISIONS.md` D-011);
 - hold **titles** (President, VP, Head of Department, etc.) that decide what they can do;
 - **check in to silat class** every Tuesday and Wednesday by scanning a rotating QR code, and earn points;
 - read a **Facebook-style announcement feed** with photos;
@@ -46,7 +46,7 @@ Target scale: up to ~300 active members, ~20 exco, several years of history. Use
 | Framework | **Next.js (latest stable, App Router) + TypeScript (strict)** |
 | Styling | **Tailwind CSS + shadcn/ui**, icons from **lucide-react** |
 | Backend | **Supabase** (Postgres, Auth, Storage, RLS, pg_cron) via `@supabase/ssr` and `@supabase/supabase-js` |
-| Auth providers | Supabase Auth: **Azure (Microsoft Entra ID)** and **Google** |
+| Auth providers | Supabase Auth: **Google** only (Microsoft Entra deferred, D-011) |
 | Forms/validation | `react-hook-form` + `zod` |
 | Data fetching | Server Components + Server Actions; `@tanstack/react-query` only where client caching is needed (feed, leaderboard) |
 | Dates | `date-fns` + `date-fns-tz`, timezone **Asia/Kuala_Lumpur** everywhere |
@@ -59,7 +59,7 @@ Target scale: up to ~300 active members, ~20 exco, several years of history. Use
 | Email | Resend free plan, configured as Supabase custom SMTP |
 | Hosting | **Vercel Hobby** (non-commercial club use); Cloudflare Pages as fallback |
 | Tests | **Vitest** (unit), **Playwright** (e2e for key flows), SQL test scripts for RLS |
-| Tooling | ESLint, Prettier, Supabase CLI (local dev + migrations), GitHub Actions |
+| Tooling | ESLint, Prettier, Supabase CLI (migrations pushed to the single hosted project, no Docker — D-013), GitHub Actions |
 
 ---
 
@@ -96,18 +96,16 @@ Target scale: up to ~300 active members, ~20 exco, several years of history. Use
 └─ .env.example
 ```
 
-`.env.example` must list every variable with a comment: `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY` (server only, never in client bundles), `QR_SIGNING_SECRET`, `NEXT_PUBLIC_VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `RESEND_API_KEY`, `NEXT_PUBLIC_SITE_URL`, `ALLOWED_EMAIL_DOMAIN=utp.edu.my`.
+`.env.example` must list every variable with a comment: `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY` (server only, never in client bundles), `QR_SIGNING_SECRET`, `NEXT_PUBLIC_VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `RESEND_API_KEY`, `NEXT_PUBLIC_SITE_URL`.
 
 ---
 
 ## 4. Authentication
 
-- Sign-in page: club logo, club name, two full-width buttons: **Continue with Microsoft** and **Continue with Google**. No email/password form.
-- Microsoft: Supabase `azure` provider, scopes `openid email profile` only, tenant URL `https://login.microsoftonline.com/common/v2.0` (multi-tenant) so UTP accounts work. Write in `docs/SETUP.md` the exact steps to register the app in the Microsoft Entra portal (free), set the redirect URI, and a ready-to-send email to UTP IT asking for **admin consent for basic sign-in permissions only**.
+- Sign-in page: club logo, club name, one full-width button: **Continue with Google**. No email/password form. (Microsoft sign-in is deferred because UTP admin consent is required; it can be added later as a second button, see D-011.)
 - Google: standard Supabase Google provider; document Google Cloud Console steps.
 - On first sign-in, a trigger on `auth.users` creates a `profiles` row:
-  - email ends with `@utp.edu.my` → `status = 'pending'`, `permission_level = 'member'`;
-  - any other email → `status = 'pending'` and flagged `external = true` (alumni/advisor), needs exco approval;
+  - every new user → `status = 'pending'`, `permission_level = 'member'`, whatever their email domain; the Secretary (exco_admin) approves them. There is no `external` flag: alumni are `status = 'alumni'`, advisors hold the Penasihat title (D-012);
   - copy name and avatar from provider metadata.
 - Middleware: unauthenticated → `/sign-in`; `status = 'pending'` → `/pending` (friendly page: "Your membership is awaiting approval by the Secretary"); `status = 'active'` with incomplete profile → `/onboarding`.
 - Onboarding collects: full name, student ID, programme, year of study, phone (Malaysian format, validated), emergency contact name + phone, profile photo, consent checkbox (PDPA 2010 notice explaining what is stored and who sees it), and a "show my phone number to members" toggle (default on).
@@ -153,7 +151,7 @@ Implement `public.current_permission()` and `public.has_permission(min permissio
 
 Write as Supabase migrations. All tables: `id uuid primary key default gen_random_uuid()`, `created_at timestamptz default now()`, `updated_at` with trigger where rows are edited. RLS **enabled on every table**. Add indexes on all foreign keys and common filters.
 
-- **profiles** (id = auth.users.id): email, full_name, student_id (unique, nullable until onboarding), programme, year_of_study, phone, show_phone bool, emergency_name, emergency_phone, photo_path, silat_level_id, status (`pending|active|alumni|suspended`), external bool, permission_level, locale, leaderboard_opt_out bool, pdpa_consent_at, joined_at.
+- **profiles** (id = auth.users.id): email, full_name, student_id (unique, nullable until onboarding), programme, year_of_study, phone, show_phone bool, emergency_name, emergency_phone, photo_path, silat_level_id, status (`pending|active|alumni|suspended`), permission_level, locale, leaderboard_opt_out bool, pdpa_consent_at, joined_at.
 - **silat_levels**: name, display_order (configurable; seed with placeholders "Peringkat 1…4" and let exco rename).
 - **terms**: name (e.g. "Sesi 2026/2027"), start_date, end_date, is_current (only one true — partial unique index).
 - **titles**: name_ms, name_en, permission_level, bureau, parent_title_id (org-chart tree), display_order, active.
@@ -327,9 +325,9 @@ Keep these in one file so the club can swap colours to match its logo.
 
 ## 11. Testing and CI
 
-- `supabase/tests/`: SQL scripts that impersonate each role (`set local role authenticated; set local request.jwt.claims …`) and assert allowed/denied for every table and points function. **RLS tests must pass before each phase is considered done.**
+- `supabase/tests/`: SQL scripts that impersonate each role (`set local role authenticated; set local request.jwt.claims …`) and assert allowed/denied for every table and points function. Each script runs inside `begin … rollback` so it leaves nothing behind in the hosted database (D-013). **RLS tests must pass before each phase is considered done.**
 - Vitest: QR signing/validation, points calculation, permission helper, phone normalisation, attendance % and streak.
-- Playwright (using a seeded local Supabase and a test login helper): member check-in, PD submit → admin approve → points visible, post with image appears in feed, leaderboard opt-out.
+- Playwright (using the hosted Supabase project with removable demo data and a test login helper — D-013): member check-in, PD submit → admin approve → points visible, post with image appears in feed, leaderboard opt-out.
 - `ci.yml`: install, typecheck, lint, unit tests, build on every push/PR.
 - `seed.sql`: 1 term, all titles, point rules, settings, 30 demo members with varied titles, 8 past sessions with attendance, 2 programs (one approved), 1 performance, 5 posts. Demo data clearly marked and removable with one script.
 
@@ -362,7 +360,7 @@ At the end of each phase report: what was built, how to test it manually (click-
 ## 13. Definition of done
 
 - All phases complete, CI green, RLS tests green, Playwright suite green.
-- Deployed on Vercel with Microsoft (or Google fallback) sign-in working against production Supabase.
+- Deployed on Vercel with Google sign-in working against production Supabase.
 - No paid services; monthly cost RM0.
 - A new student developer can set up locally in under 30 minutes by following `README.md`.
 

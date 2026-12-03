@@ -8,21 +8,25 @@ Do the sections in order. Tick the boxes as you go. Wherever you see
 `<project-ref>` or `<app>`, replace it with your real value (they're explained in the
 step that creates them).
 
-| #   | What                                         | Needed for      |
-| --- | -------------------------------------------- | --------------- |
-| 0   | Docker Desktop on your laptop                | Local database  |
-| 1   | Club Gmail                                   | Owns everything |
-| 2   | GitHub account + repository                  | Phase 0         |
-| 3   | Vercel project                               | Phase 0         |
-| 4   | Supabase project                             | Phase 1         |
-| 5   | Google sign-in (Google Cloud OAuth client)   | Phase 1         |
-| 6   | Microsoft sign-in (Entra app) + UTP IT email | Phase 1         |
-| 7   | Resend (email)                               | Phase 3         |
-| 8   | First Super Admin                            | Phase 1         |
+| #   | What                                       | Needed for      |
+| --- | ------------------------------------------ | --------------- |
+| 0   | ~~Docker Desktop~~ (not used, D-013)       | —               |
+| 1   | Club Gmail                                 | Owns everything |
+| 2   | GitHub account + repository                | Phase 0         |
+| 3   | Vercel project                             | Phase 0         |
+| 4   | Supabase project                           | Phase 1         |
+| 5   | Google sign-in (Google Cloud OAuth client) | Phase 1         |
+| 6   | ~~Microsoft sign-in~~ (deferred, D-011)    | Later, optional |
+| 7   | Resend (email)                             | Phase 3         |
+| 8   | First Super Admin                          | Phase 1         |
 
 ---
 
 ## 0. Docker Desktop (local database)
+
+> **Not used.** We develop against the one hosted Supabase project instead
+> (`docs/DECISIONS.md` D-013). Skip this section. It's kept in case a future Tech Lead
+> wants a local database again.
 
 The local Supabase database runs in Docker. Free for personal and education use.
 
@@ -163,22 +167,25 @@ needed)._
    | `NEXT_PUBLIC_SUPABASE_URL`      | Project URL               |
    | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | anon / publishable key    |
    | `SUPABASE_SERVICE_ROLE_KEY`     | service_role / secret key |
-   | `ALLOWED_EMAIL_DOMAIN`          | `utp.edu.my`              |
 
 7. [ ] **Authentication → URL Configuration**:
    - Site URL: `https://<app>.vercel.app`
    - Redirect URLs → **Add URL**: `https://<app>.vercel.app/auth/callback` and
      `http://localhost:3000/auth/callback`
 8. [ ] **Authentication → Sign In / Providers → Email**: turn **off** the Email provider
-       (members only use Microsoft or Google).
-9. [ ] Link the CLI (in the project folder):
+       (members only use Google).
+9. [ ] Put the same three values in `.env.local` on your laptop (copy `.env.example` to
+       `.env.local` first). This is the only database: your laptop and the live site
+       both use it.
+10. [ ] Link the CLI (in the project folder):
 
-   ```bash
-   npx supabase login
-   npx supabase link --project-ref <project-ref>
-   ```
+    ```bash
+    npx supabase login
+    npm run db:link -- --project-ref <project-ref>
+    ```
 
-   Claude uses this later to push database migrations (`npx supabase db push`).
+    It asks for the database password from step 3. Claude uses this to push database
+    migrations (`npm run db:push`).
 
 > Free projects **pause after 7 days without traffic**. A GitHub Action
 > (`keepalive.yml`, Phase 5) pings it every 3 days to prevent that.
@@ -205,8 +212,7 @@ needed)._
        "Testing" mode only listed test users can sign in.)
 7. [ ] **Clients → Create client** → Application type **Web application**, name `Supabase`:
    - Authorized JavaScript origins: `https://<app>.vercel.app` and `http://localhost:3000`
-   - Authorized redirect URIs: `https://<project-ref>.supabase.co/auth/v1/callback` and
-     `http://127.0.0.1:54321/auth/v1/callback` (local)
+   - Authorized redirect URI: `https://<project-ref>.supabase.co/auth/v1/callback`
    - **Create** → copy the **Client ID** and **Client secret**.
 8. [ ] Supabase → **Authentication → Sign In / Providers → Google** → enable → paste Client
        ID and Client secret → **Save**.
@@ -216,6 +222,10 @@ needed)._
 ---
 
 ## 6. Microsoft sign-in (UTP accounts)
+
+> **Deferred (D-011).** Needs admin consent from UTP IT, so for now members sign in with
+> Google only. Skip this section. If UTP IT approves later, follow it and ask a developer
+> to add the **Continue with Microsoft** button.
 
 Personal Microsoft accounts (Outlook/Hotmail) **can no longer create app registrations**
 without a paid Azure directory. So the app is registered in **UTP's own directory**,
@@ -324,7 +334,7 @@ Microsoft. They can use **Continue with Google** meanwhile.
 
 > **⚠ Free-tier limitation, decision needed before Phase 3.** Resend's free plan can only
 > send to **your own address** until you verify a domain you own, and a domain costs
-> money. Members sign in with Microsoft/Google only, so **no email is needed for
+> money. Members sign in with Google only, so **no email is needed for
 > login**. Email is only used for optional "also email this announcement" and reminders.
 > Free alternatives:
 >
@@ -350,5 +360,5 @@ Supabase → **SQL Editor** run (with your own email):
 ```sql
 update public.profiles
 set permission_level = 'super_admin', status = 'active'
-where email = 'your.name@utp.edu.my';
+where email = 'your.name@gmail.com';
 ```

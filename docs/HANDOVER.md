@@ -8,15 +8,14 @@ it records what exists so far.
 All services are owned by the **club Gmail account** so they pass from committee to
 committee. Never create club services on a personal account.
 
-| Service             | Account / owner | What it's for                 | Notes                     |
-| ------------------- | --------------- | ----------------------------- | ------------------------- |
-| Gmail               | _(fill in)_     | Owns every other account      | Recovery codes: _(where)_ |
-| GitHub              | _(fill in)_     | Code, CI                      |                           |
-| Supabase            | _(fill in)_     | Database, login, file storage | Free plan, Singapore      |
-| Vercel              | _(fill in)_     | Hosting                       | Hobby (free)              |
-| Microsoft Entra app | _(fill in)_     | "Continue with Microsoft"     | Secret expires _(date)_   |
-| Google Cloud        | _(fill in)_     | "Continue with Google"        |                           |
-| Email sending       | _(fill in)_     | Notification emails           |                           |
+| Service       | Account / owner     | What it's for                 | Notes                     |
+| ------------- | ------------------- | ----------------------------- | ------------------------- |
+| Gmail         | club Gmail          | Owns every other account      | Recovery codes: _(where)_ |
+| GitHub        | `mediautp1`         | Code, CI                      |                           |
+| Supabase      | club Gmail          | Database, login, file storage | Free plan, Singapore      |
+| Vercel        | club Gmail          | Hosting                       | Hobby (free)              |
+| Google Cloud  | club Gmail          | "Continue with Google"        |                           |
+| Email sending | _(fill in)_         | Notification emails           |                           |
 
 ## Where secrets are kept
 
@@ -27,9 +26,9 @@ committee. Never create club services on a personal account.
 
 ## Things that expire (put them in the club calendar)
 
-| What                          | Expires  | How to renew                                     |
-| ----------------------------- | -------- | ------------------------------------------------ |
-| Microsoft Entra client secret | _(date)_ | docs/SETUP.md § 6, step "Create a client secret" |
+| What            | Expires | How to renew |
+| --------------- | ------- | ------------ |
+| _(nothing yet)_ |         |              |
 
 ## Yearly / per-term tasks
 

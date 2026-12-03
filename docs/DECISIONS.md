@@ -54,7 +54,7 @@ Inter loads with weights 400 and 600 only. Sizes: `text-2xl` = 28 px (overridden
 `text-xl` = 20 px, `text-base` = 16 px, `text-sm` = 14 px. `font-medium` (used inside
 shadcn components) is mapped to 600 so no 500 weight is ever requested.
 
-## D-008 Local database with Docker (2026-12-02)
+## D-008 Local database with Docker (2026-12-02) — superseded by D-013
 
 The local stack is the Supabase CLI with Docker Desktop (`npm run db:start`), so migrations and RLS tests
 run on each developer's machine before going to production. Supabase's `analytics`
@@ -70,3 +70,31 @@ Vitest 5 requires it.
 
 Next.js 16 renamed Middleware to **Proxy**. The spec's "middleware" (redirect signed-out,
 pending and not-onboarded users) will be `proxy.ts` in the project root (Phase 1).
+
+## D-011 Google sign-in only; Microsoft deferred (2026-12-03)
+
+Signing in with UTP Microsoft accounts needs an app registered in UTP's Entra directory
+and **admin consent from UTP IT**, which we don't have. Members sign in with
+**Continue with Google** only. Adding Microsoft later is one more button and the Azure
+provider in Supabase; the steps are kept in `docs/SETUP.md` § 6.
+
+## D-012 No "external" flag: every new user is a pending member (2026-12-03)
+
+The spec flagged non-`@utp.edu.my` emails as external (alumni/advisor). With Google
+sign-in almost every student uses a personal Gmail, so that rule would flag everyone.
+Instead every new user gets `status = 'pending'`, `permission_level = 'member'`, and the
+Secretary approves them. Alumni are `status = 'alumni'`; advisors hold the Penasihat
+title (viewer). `profiles` has no `external` column and there is no `ALLOWED_EMAIL_DOMAIN`.
+
+## D-013 One hosted Supabase project, no Docker (2026-12-03)
+
+Replaces D-008. Development and production share the single free Supabase project, so
+nobody needs Docker. Consequences:
+
+- Migrations are written in `supabase/migrations/` and applied with `npm run db:push`
+  (after `npx supabase login` and `npm run db:link -- --project-ref <ref>`). Never edit
+  tables by hand in the dashboard: the migration files are the source of truth.
+- RLS test scripts run inside `begin … rollback`, so they leave nothing behind.
+- Demo data is clearly marked and removed with one script before real members join.
+- Take care: a broken migration affects the live site. Test risky changes on a branch
+  and read the SQL before pushing. A second free project can be added later if needed.
