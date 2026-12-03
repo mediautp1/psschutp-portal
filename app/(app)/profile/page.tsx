@@ -5,6 +5,7 @@ import { getFormatter, getLocale, getTranslations } from "next-intl/server";
 import { AdminLinks } from "@/components/app-shell/nav";
 import { LanguageToggle } from "@/components/language-toggle";
 import { MemberAvatar } from "@/components/member-avatar";
+import { NotificationsCard } from "@/components/pwa/notifications-card";
 import { SubmitButton } from "@/components/submit-button";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -114,6 +115,8 @@ export default async function ProfilePage() {
           </dl>
         </CardContent>
       </Card>
+
+      <NotificationsCard />
 
       {can.seeAdmin(member.permission) ? (
         <section className="flex flex-col gap-3 lg:hidden">

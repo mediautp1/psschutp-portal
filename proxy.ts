@@ -12,7 +12,8 @@ import type { Database } from "@/lib/supabase/database.types";
 // the database's Row-Level Security is what actually protects data.
 
 // Pages anyone can open without signing in.
-const PUBLIC_PATHS = ["/sign-in", "/auth/callback", "/verify"];
+// /api/push/dispatch checks its own secret; /pwa-icon is the app icon.
+const PUBLIC_PATHS = ["/sign-in", "/auth/callback", "/verify", "/api/push/dispatch", "/pwa-icon"];
 
 export async function proxy(request: NextRequest) {
   let response = NextResponse.next({ request });
@@ -63,6 +64,6 @@ function redirectTo(pathname: string, request: NextRequest, response: NextRespon
 export const config = {
   matcher: [
     // Everything except Next.js internals, static files and images.
-    "/((?!_next/static|_next/image|favicon.ico|logo.svg|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico|txt|xml|webmanifest|wasm)$).*)",
+    "/((?!_next/static|_next/image|favicon.ico|logo.svg|sw.js|manifest.webmanifest|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico|txt|xml|webmanifest|wasm)$).*)",
   ],
 };
