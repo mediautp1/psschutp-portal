@@ -14,6 +14,11 @@ test("signed-out visitors are sent to the sign-in page", async ({ page }) => {
     "/club?tab=directory",
     "/admin/posts/new",
     "/posts/00000000-0000-4000-8000-000000000000",
+    "/admin/programs",
+    "/admin/approvals",
+    "/points/leaderboard",
+    "/api/statement",
+    "/api/export/members",
   ]) {
     await page.goto(path);
     await expect(page).toHaveURL(/\/sign-in$/);
@@ -58,4 +63,12 @@ test("push dispatch refuses requests without the shared secret", async ({ reques
     headers: { Authorization: "Bearer wrong" },
   });
   expect(wrong.status()).toBe(401);
+});
+
+test("the statement verification page is public and rejects unknown codes", async ({ page }) => {
+  await page.goto("/verify/00000000-0000-4000-8000-000000000000");
+  await expect(page).toHaveURL(/\/verify\//);
+  await expect(page.getByRole("heading", { name: "Penyata tidak dijumpai" })).toBeVisible();
+  await page.goto("/verify/not-a-real-id");
+  await expect(page.getByRole("heading", { name: "Penyata tidak dijumpai" })).toBeVisible();
 });
