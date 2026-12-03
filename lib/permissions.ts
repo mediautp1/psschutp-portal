@@ -70,7 +70,9 @@ export const can = {
   editSettings: (p: PermissionLevel | null) => atLeast(p, "super_admin"),
   viewAuditLog: (p: PermissionLevel | null) => atLeast(p, "super_admin"),
   runSessions: (p: PermissionLevel | null) => canRunSessions(p),
+  /** Write announcements (exco and above; Project Directors for their program in Phase 4). */
+  post: (p: PermissionLevel | null) => atLeast(p, "exco"),
   manualAdjustPoints: (p: PermissionLevel | null) => atLeast(p, "exco_admin"),
   /** Shows the "Admin" section in the navigation. */
-  seeAdmin: (p: PermissionLevel | null) => atLeast(p, "exco_admin") || canRunSessions(p),
+  seeAdmin: (p: PermissionLevel | null) => atLeast(p, "exco") || canRunSessions(p),
 };

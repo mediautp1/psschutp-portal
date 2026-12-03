@@ -14,6 +14,7 @@ import {
   UserCog,
   CalendarRange,
   CalendarClock,
+  Megaphone,
 } from "lucide-react";
 import { can, type PermissionLevel } from "@/lib/permissions";
 import { cn } from "@/lib/utils";
@@ -33,6 +34,7 @@ const MAIN: Item[] = [
 // Admin pages, each shown only to those who can use it (the pages check again,
 // and the database enforces it). Later phases add programs, approvals, etc.
 const ADMIN: AdminItem[] = [
+  { href: "/admin/posts", key: "posts", icon: Megaphone, allowed: can.post },
   { href: "/admin/sessions", key: "sessions", icon: CalendarClock, allowed: can.runSessions },
   { href: "/admin/members", key: "members", icon: UserCog, allowed: can.manageMembers },
   { href: "/admin/titles", key: "titles", icon: Shield, allowed: can.manageTitles },
