@@ -63,6 +63,6 @@ function redirectTo(pathname: string, request: NextRequest, response: NextRespon
 export const config = {
   matcher: [
     // Everything except Next.js internals, static files and images.
-    "/((?!_next/static|_next/image|favicon.ico|logo.svg|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico|txt|xml|webmanifest)$).*)",
+    "/((?!_next/static|_next/image|favicon.ico|logo.svg|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico|txt|xml|webmanifest|wasm)$).*)",
   ],
 };

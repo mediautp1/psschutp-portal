@@ -118,7 +118,7 @@ export default async function ProfilePage() {
       {can.seeAdmin(member.permission) ? (
         <section className="flex flex-col gap-3 lg:hidden">
           <h2 className="text-base font-semibold">{t("admin")}</h2>
-          <AdminLinks />
+          <AdminLinks permission={member.permission} />
         </section>
       ) : null}
 

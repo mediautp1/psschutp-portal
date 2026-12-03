@@ -51,6 +51,15 @@ export function grantableLevels(own: PermissionLevel | null): PermissionLevel[] 
   return PERMISSION_LEVELS.filter((l) => rank(l) <= rank(own));
 }
 
+/**
+ * Who runs class (open, show QR, mark attendance, close, cancel): trainer,
+ * exco_admin and super_admin, but NOT plain exco (strict spec; D-022).
+ * Mirrors public.can_run_sessions().
+ */
+export function canRunSessions(p: PermissionLevel | null | undefined): boolean {
+  return p === "trainer" || p === "exco_admin" || p === "super_admin";
+}
+
 // What each part of the app needs (see the permission matrix in CLAUDE.md § 5).
 export const can = {
   viewApp: (p: PermissionLevel | null) => atLeast(p, "viewer"),
@@ -60,6 +69,8 @@ export const can = {
   setSilatLevel: (p: PermissionLevel | null) => atLeast(p, "trainer"),
   editSettings: (p: PermissionLevel | null) => atLeast(p, "super_admin"),
   viewAuditLog: (p: PermissionLevel | null) => atLeast(p, "super_admin"),
+  runSessions: (p: PermissionLevel | null) => canRunSessions(p),
+  manualAdjustPoints: (p: PermissionLevel | null) => atLeast(p, "exco_admin"),
   /** Shows the "Admin" section in the navigation. */
-  seeAdmin: (p: PermissionLevel | null) => atLeast(p, "exco_admin"),
+  seeAdmin: (p: PermissionLevel | null) => atLeast(p, "exco_admin") || canRunSessions(p),
 };

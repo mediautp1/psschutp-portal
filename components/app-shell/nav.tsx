@@ -13,10 +13,13 @@ import {
   Users,
   UserCog,
   CalendarRange,
+  CalendarClock,
 } from "lucide-react";
+import { can, type PermissionLevel } from "@/lib/permissions";
 import { cn } from "@/lib/utils";
 
 type Item = { href: string; key: string; icon: LucideIcon };
+type AdminItem = Item & { allowed: (p: PermissionLevel | null) => boolean };
 
 // The five main tabs (CLAUDE.md § 9). Labels live in messages/*.json under "Nav".
 const MAIN: Item[] = [
@@ -27,12 +30,18 @@ const MAIN: Item[] = [
   { href: "/profile", key: "profile", icon: User },
 ];
 
-// Exco admin pages. Later phases add sessions, programs, approvals, etc.
-const ADMIN: Item[] = [
-  { href: "/admin/members", key: "members", icon: UserCog },
-  { href: "/admin/titles", key: "titles", icon: Shield },
-  { href: "/admin/terms", key: "terms", icon: CalendarRange },
+// Admin pages, each shown only to those who can use it (the pages check again,
+// and the database enforces it). Later phases add programs, approvals, etc.
+const ADMIN: AdminItem[] = [
+  { href: "/admin/sessions", key: "sessions", icon: CalendarClock, allowed: can.runSessions },
+  { href: "/admin/members", key: "members", icon: UserCog, allowed: can.manageMembers },
+  { href: "/admin/titles", key: "titles", icon: Shield, allowed: can.manageTitles },
+  { href: "/admin/terms", key: "terms", icon: CalendarRange, allowed: can.manageTerms },
 ];
+
+export function adminItems(permission: PermissionLevel | null) {
+  return ADMIN.filter((item) => item.allowed(permission));
+}
 
 function isActive(pathname: string, href: string) {
   return href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
@@ -72,7 +81,7 @@ export function BottomNav() {
 }
 
 /** Left sidebar links, desktop only. */
-export function SidebarNav({ showAdmin }: { showAdmin: boolean }) {
+export function SidebarNav({ permission }: { permission: PermissionLevel | null }) {
   const pathname = usePathname();
   const t = useTranslations("Nav");
 
@@ -98,12 +107,12 @@ export function SidebarNav({ showAdmin }: { showAdmin: boolean }) {
   return (
     <nav aria-label={t("main")} className="flex flex-col gap-6">
       <ul className="flex flex-col gap-1">{MAIN.map(link)}</ul>
-      {showAdmin ? (
+      {adminItems(permission).length > 0 ? (
         <div className="flex flex-col gap-2">
           <p className="px-3 text-xs font-semibold tracking-wide text-muted-foreground uppercase">
             {t("admin")}
           </p>
-          <ul className="flex flex-col gap-1">{ADMIN.map(link)}</ul>
+          <ul className="flex flex-col gap-1">{adminItems(permission).map(link)}</ul>
         </div>
       ) : null}
     </nav>
@@ -111,11 +120,11 @@ export function SidebarNav({ showAdmin }: { showAdmin: boolean }) {
 }
 
 /** Admin links as a list of cards (used on the profile page for phone users). */
-export function AdminLinks() {
+export function AdminLinks({ permission }: { permission: PermissionLevel | null }) {
   const t = useTranslations("Nav");
   return (
-    <ul className="grid gap-2 sm:grid-cols-3">
-      {ADMIN.map(({ href, key, icon: Icon }) => (
+    <ul className="grid gap-2 sm:grid-cols-2">
+      {adminItems(permission).map(({ href, key, icon: Icon }) => (
         <li key={href}>
           <Link
             href={href}

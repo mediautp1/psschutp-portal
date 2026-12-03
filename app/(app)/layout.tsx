@@ -5,7 +5,6 @@ import { BottomNav, SidebarNav } from "@/components/app-shell/nav";
 import { MemberAvatar } from "@/components/member-avatar";
 import { photoUrl } from "@/lib/avatars";
 import { requireActiveMember } from "@/lib/auth";
-import { can } from "@/lib/permissions";
 
 // Layout for every signed-in page: sidebar on desktop, bottom tabs on phones.
 // requireActiveMember() sends signed-out, pending and not-yet-onboarded users away.
@@ -29,7 +28,7 @@ export default async function AppLayout({ children }: LayoutProps<"/">) {
           <Image src="/logo.svg" alt="" width={36} height={36} />
           <span className="font-semibold">{t("Common.clubShort")}</span>
         </Link>
-        <SidebarNav showAdmin={can.seeAdmin(member.permission)} />
+        <SidebarNav permission={member.permission} />
         <Link
           href="/profile"
           className="mt-auto flex items-center gap-3 rounded-lg p-2 hover:bg-muted"
