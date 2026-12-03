@@ -1,6 +1,6 @@
 -- Guard: which database functions can the app's roles call?
 --
--- Signed-out visitors (anon) may call NO function in public. Signed-in users
+-- Signed-out visitors (anon) may only call verify_points_statement (public /verify page). Signed-in users
 -- (authenticated) may call exactly the list below, and every one of them checks
 -- permission itself. If you add a function the app should call, GRANT it in your
 -- migration AND add it here. If this test fails unexpectedly, a migration has
@@ -17,8 +17,15 @@ declare
     'directory_members', 'has_permission', 'manual_adjust', 'mark_attendance', 'member_cards',
     'open_session', 'reject_member', 'reverse_entry', 'save_push_subscription', 'session_qr',
     'set_base_permission', 'set_comment_hidden', 'set_current_term', 'set_member_status',
-    'set_silat_level', 'update_session'
+    'set_silat_level', 'update_session',
+    -- Phase 4
+    'approve_performance', 'approve_program', 'can_post_to', 'can_see_program', 'is_program_director',
+    'issue_points_statement', 'leaderboard', 'program_role_points', 'return_performance', 'return_program',
+    'reverse_performance', 'reverse_program', 'review_set_effort', 'submit_performance', 'submit_program',
+    'verify_points_statement'
   ];
+  -- The only function signed-out visitors may call: the public statement check.
+  v_expected_anon text[] := array['verify_points_statement'];
   v_actual text[];
   v_anon text[];
 begin
@@ -30,8 +37,8 @@ begin
   from pg_proc p join pg_namespace n on n.oid = p.pronamespace
   where n.nspname = 'public' and has_function_privilege('anon', p.oid, 'EXECUTE');
 
-  if v_anon <> '{}' then
-    raise exception 'FAIL signed-out visitors can call: %', v_anon;
+  if v_anon <> v_expected_anon then
+    raise exception 'FAIL signed-out visitors can call: % (expected only %)', v_anon, v_expected_anon;
   end if;
   if exists (select unnest(v_actual) except select unnest(v_expected)) then
     raise exception 'FAIL signed-in users can call unexpected functions: %',

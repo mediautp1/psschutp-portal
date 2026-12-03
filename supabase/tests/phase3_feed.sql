@@ -91,8 +91,9 @@ select tests.rows($$insert into public.posts (id, author_id, body, status, publi
   values ('20000000-0000-4000-8000-000000000004', auth.uid(), 'Esok', 'scheduled', now() + interval '1 day')$$, 1);
 select tests.throws($$insert into public.posts (author_id, body, status)
   values ('00000000-0000-4000-8000-000000000005', 'Pretend to be member', 'published')$$);
+-- Program posts need a real program (Phase 4 adds the link; see phase4 tests).
 select tests.throws($$insert into public.posts (author_id, body, audience, program_id)
-  values (auth.uid(), 'x', 'program', gen_random_uuid())$$);
+  values (auth.uid(), 'x', 'program', gen_random_uuid())$$, '23503');
 select tests.eq((select published_at is not null from public.posts where id = '20000000-0000-4000-8000-000000000001'),
   true, 'published_at set on publish');
 select tests.eq((select published_at from public.posts where id = '20000000-0000-4000-8000-000000000003'),

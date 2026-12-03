@@ -188,6 +188,48 @@ export type Database = {
           },
         ];
       };
+      member_notifications: {
+        Row: {
+          attempts: number;
+          body: string;
+          created_at: string;
+          id: string;
+          profile_id: string;
+          sent_at: string | null;
+          title: string;
+          url: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          attempts?: number;
+          body: string;
+          created_at?: string;
+          id?: string;
+          profile_id: string;
+          sent_at?: string | null;
+          title: string;
+          url?: string;
+        };
+        Update: {
+          attempts?: number;
+          body?: string;
+          created_at?: string;
+          id?: string;
+          profile_id?: string;
+          sent_at?: string | null;
+          title?: string;
+          url?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "member_notifications_profile_id_fkey";
+            columns: ["profile_id"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       notification_outbox: {
         Row: {
           attempts: number;
@@ -217,6 +259,171 @@ export type Database = {
             columns: ["post_id"];
             isOneToOne: true;
             referencedRelation: "posts";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      performance_media: {
+        Row: {
+          created_at: string;
+          display_order: number;
+          height: number;
+          id: string;
+          performance_id: string;
+          storage_path: string;
+          width: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          display_order?: number;
+          height: number;
+          id?: string;
+          performance_id: string;
+          storage_path: string;
+          width: number;
+        };
+        Update: {
+          created_at?: string;
+          display_order?: number;
+          height?: number;
+          id?: string;
+          performance_id?: string;
+          storage_path?: string;
+          width?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "performance_media_performance_id_fkey";
+            columns: ["performance_id"];
+            isOneToOne: false;
+            referencedRelation: "performances";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      performance_participants: {
+        Row: {
+          computed_points: number | null;
+          created_at: string;
+          id: string;
+          part: Database["public"]["Enums"]["performance_part"];
+          performance_id: string;
+          profile_id: string;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          computed_points?: number | null;
+          created_at?: string;
+          id?: string;
+          part: Database["public"]["Enums"]["performance_part"];
+          performance_id: string;
+          profile_id: string;
+          updated_at?: string;
+        };
+        Update: {
+          computed_points?: number | null;
+          created_at?: string;
+          id?: string;
+          part?: Database["public"]["Enums"]["performance_part"];
+          performance_id?: string;
+          profile_id?: string;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "performance_participants_performance_id_fkey";
+            columns: ["performance_id"];
+            isOneToOne: false;
+            referencedRelation: "performances";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "performance_participants_profile_id_fkey";
+            columns: ["profile_id"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      performances: {
+        Row: {
+          approved_at: string | null;
+          approved_by: string | null;
+          created_at: string;
+          created_by: string | null;
+          date: string;
+          id: string;
+          name: string;
+          organiser: string | null;
+          placing: number | null;
+          review_note: string | null;
+          status: Database["public"]["Enums"]["review_status"];
+          submitted_at: string | null;
+          submitted_by: string | null;
+          type: Database["public"]["Enums"]["performance_type"];
+          updated_at: string;
+          venue: string | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          approved_at?: string | null;
+          approved_by?: string | null;
+          created_at?: string;
+          created_by?: string | null;
+          date: string;
+          id?: string;
+          name: string;
+          organiser?: string | null;
+          placing?: number | null;
+          review_note?: string | null;
+          status?: Database["public"]["Enums"]["review_status"];
+          submitted_at?: string | null;
+          submitted_by?: string | null;
+          type?: Database["public"]["Enums"]["performance_type"];
+          updated_at?: string;
+          venue?: string | null;
+        };
+        Update: {
+          approved_at?: string | null;
+          approved_by?: string | null;
+          created_at?: string;
+          created_by?: string | null;
+          date?: string;
+          id?: string;
+          name?: string;
+          organiser?: string | null;
+          placing?: number | null;
+          review_note?: string | null;
+          status?: Database["public"]["Enums"]["review_status"];
+          submitted_at?: string | null;
+          submitted_by?: string | null;
+          type?: Database["public"]["Enums"]["performance_type"];
+          updated_at?: string;
+          venue?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "performances_approved_by_fkey";
+            columns: ["approved_by"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "performances_created_by_fkey";
+            columns: ["created_by"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "performances_submitted_by_fkey";
+            columns: ["submitted_by"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
             referencedColumns: ["id"];
           },
         ];
@@ -336,6 +543,61 @@ export type Database = {
           },
           {
             foreignKeyName: "points_ledger_term_id_fkey";
+            columns: ["term_id"];
+            isOneToOne: false;
+            referencedRelation: "terms";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      points_statements: {
+        Row: {
+          entry_count: number;
+          generated_at: string;
+          id: string;
+          lifetime_total: number;
+          member_name: string;
+          profile_id: string;
+          signed_by: string | null;
+          term_id: string | null;
+          term_name: string | null;
+          term_total: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          entry_count: number;
+          generated_at?: string;
+          id?: string;
+          lifetime_total: number;
+          member_name: string;
+          profile_id: string;
+          signed_by?: string | null;
+          term_id?: string | null;
+          term_name?: string | null;
+          term_total: number;
+        };
+        Update: {
+          entry_count?: number;
+          generated_at?: string;
+          id?: string;
+          lifetime_total?: number;
+          member_name?: string;
+          profile_id?: string;
+          signed_by?: string | null;
+          term_id?: string | null;
+          term_name?: string | null;
+          term_total?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "points_statements_profile_id_fkey";
+            columns: ["profile_id"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "points_statements_term_id_fkey";
             columns: ["term_id"];
             isOneToOne: false;
             referencedRelation: "terms";
@@ -526,6 +788,13 @@ export type Database = {
             referencedRelation: "profiles";
             referencedColumns: ["id"];
           },
+          {
+            foreignKeyName: "posts_program_id_fkey";
+            columns: ["program_id"];
+            isOneToOne: false;
+            referencedRelation: "programs";
+            referencedColumns: ["id"];
+          },
         ];
       };
       profiles: {
@@ -605,6 +874,149 @@ export type Database = {
             columns: ["silat_level_id"];
             isOneToOne: false;
             referencedRelation: "silat_levels";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      program_roles: {
+        Row: {
+          computed_points: number | null;
+          created_at: string;
+          effort: Database["public"]["Enums"]["effort_level"];
+          id: string;
+          note: string | null;
+          profile_id: string;
+          program_id: string;
+          role_key: string;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          computed_points?: number | null;
+          created_at?: string;
+          effort?: Database["public"]["Enums"]["effort_level"];
+          id?: string;
+          note?: string | null;
+          profile_id: string;
+          program_id: string;
+          role_key: string;
+          updated_at?: string;
+        };
+        Update: {
+          computed_points?: number | null;
+          created_at?: string;
+          effort?: Database["public"]["Enums"]["effort_level"];
+          id?: string;
+          note?: string | null;
+          profile_id?: string;
+          program_id?: string;
+          role_key?: string;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "program_roles_profile_id_fkey";
+            columns: ["profile_id"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "program_roles_program_id_fkey";
+            columns: ["program_id"];
+            isOneToOne: false;
+            referencedRelation: "programs";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "program_roles_role_key_fkey";
+            columns: ["role_key"];
+            isOneToOne: false;
+            referencedRelation: "point_rules";
+            referencedColumns: ["activity_key"];
+          },
+        ];
+      };
+      programs: {
+        Row: {
+          approved_at: string | null;
+          approved_by: string | null;
+          created_at: string;
+          created_by: string | null;
+          description: string | null;
+          director_id: string;
+          end_date: string;
+          id: string;
+          name: string;
+          review_note: string | null;
+          start_date: string;
+          status: Database["public"]["Enums"]["review_status"];
+          submitted_at: string | null;
+          submitted_by: string | null;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          approved_at?: string | null;
+          approved_by?: string | null;
+          created_at?: string;
+          created_by?: string | null;
+          description?: string | null;
+          director_id: string;
+          end_date: string;
+          id?: string;
+          name: string;
+          review_note?: string | null;
+          start_date: string;
+          status?: Database["public"]["Enums"]["review_status"];
+          submitted_at?: string | null;
+          submitted_by?: string | null;
+          updated_at?: string;
+        };
+        Update: {
+          approved_at?: string | null;
+          approved_by?: string | null;
+          created_at?: string;
+          created_by?: string | null;
+          description?: string | null;
+          director_id?: string;
+          end_date?: string;
+          id?: string;
+          name?: string;
+          review_note?: string | null;
+          start_date?: string;
+          status?: Database["public"]["Enums"]["review_status"];
+          submitted_at?: string | null;
+          submitted_by?: string | null;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "programs_approved_by_fkey";
+            columns: ["approved_by"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "programs_created_by_fkey";
+            columns: ["created_by"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "programs_director_id_fkey";
+            columns: ["director_id"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "programs_submitted_by_fkey";
+            columns: ["submitted_by"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
             referencedColumns: ["id"];
           },
         ];
@@ -961,6 +1373,14 @@ export type Database = {
     };
     Functions: {
       approve_member: { Args: { p_profile_id: string }; Returns: undefined };
+      approve_performance: {
+        Args: { p_note?: string; p_performance_id: string };
+        Returns: number;
+      };
+      approve_program: {
+        Args: { p_note?: string; p_program_id: string };
+        Returns: number;
+      };
       assert_can_manage: {
         Args: {
           min_level: Database["public"]["Enums"]["permission_level"];
@@ -974,7 +1394,15 @@ export type Database = {
         Returns: undefined;
       };
       can_edit_post: { Args: { p_post_id: string }; Returns: boolean };
+      can_post_to: {
+        Args: {
+          p_audience: Database["public"]["Enums"]["post_audience"];
+          p_program_id: string;
+        };
+        Returns: boolean;
+      };
       can_run_sessions: { Args: Record<PropertyKey, never>; Returns: boolean };
+      can_see_program: { Args: { p_program_id: string }; Returns: boolean };
       cancel_session: {
         Args: { p_reason: string; p_session_id: string };
         Returns: undefined;
@@ -1023,6 +1451,41 @@ export type Database = {
         Args: { min_level: Database["public"]["Enums"]["permission_level"] };
         Returns: boolean;
       };
+      is_program_director: { Args: { p_program_id: string }; Returns: boolean };
+      issue_points_statement: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          entry_count: number;
+          generated_at: string;
+          id: string;
+          lifetime_total: number;
+          member_name: string;
+          profile_id: string;
+          signed_by: string | null;
+          term_id: string | null;
+          term_name: string | null;
+          term_total: number;
+        };
+        SetofOptions: {
+          from: "*";
+          to: "points_statements";
+          isOneToOne: true;
+          isSetofReturn: false;
+        };
+      };
+      leaderboard: {
+        Args: { p_all_time?: boolean; p_limit?: number; p_year?: number };
+        Returns: {
+          avatar_url: string;
+          full_name: string;
+          is_me: boolean;
+          photo_path: string;
+          points: number;
+          profile_id: string;
+          rank: number;
+          year_of_study: number;
+        }[];
+      };
       manual_adjust: {
         Args: { p_points: number; p_profile_id: string; p_reason: string };
         Returns: string;
@@ -1045,9 +1508,36 @@ export type Database = {
           photo_path: string;
         }[];
       };
+      member_push_subscriptions: {
+        Args: { p_profile_id: string };
+        Returns: {
+          auth: string;
+          endpoint: string;
+          p256dh: string;
+        }[];
+      };
       myt: { Args: { p_date: string; p_time: string }; Returns: string };
       myt_today: { Args: Record<PropertyKey, never>; Returns: string };
       open_session: { Args: { p_session_id: string }; Returns: undefined };
+      performance_points: {
+        Args: {
+          p_part: Database["public"]["Enums"]["performance_part"];
+          p_placing: number;
+        };
+        Returns: {
+          bonus_key: string;
+          bonus_points: number;
+          part_key: string;
+          part_points: number;
+        }[];
+      };
+      program_role_points: {
+        Args: {
+          p_effort: Database["public"]["Enums"]["effort_level"];
+          p_role_key: string;
+        };
+        Returns: number;
+      };
       publish_scheduled_posts: {
         Args: Record<PropertyKey, never>;
         Returns: number;
@@ -1070,9 +1560,32 @@ export type Database = {
         Args: Record<PropertyKey, never>;
         Returns: undefined;
       };
+      return_performance: {
+        Args: { p_note: string; p_performance_id: string; p_reject?: boolean };
+        Returns: undefined;
+      };
+      return_program: {
+        Args: { p_note: string; p_program_id: string; p_reject?: boolean };
+        Returns: undefined;
+      };
       reverse_entry: {
         Args: { p_ledger_id: string; p_reason: string };
         Returns: string;
+      };
+      reverse_performance: {
+        Args: { p_performance_id: string; p_reason: string };
+        Returns: undefined;
+      };
+      reverse_program: {
+        Args: { p_program_id: string; p_reason: string };
+        Returns: undefined;
+      };
+      review_set_effort: {
+        Args: {
+          p_effort: Database["public"]["Enums"]["effort_level"];
+          p_role_id: string;
+        };
+        Returns: undefined;
       };
       save_push_subscription: {
         Args: { p_auth: string; p_endpoint: string; p_p256dh: string };
@@ -1098,10 +1611,16 @@ export type Database = {
         };
         Returns: undefined;
       };
+      set_review_bypass: { Args: { p_on: boolean }; Returns: undefined };
       set_silat_level: {
         Args: { p_profile_id: string; p_silat_level_id: string };
         Returns: undefined;
       };
+      submit_performance: {
+        Args: { p_performance_id: string };
+        Returns: undefined;
+      };
+      submit_program: { Args: { p_program_id: string }; Returns: undefined };
       term_for_date: { Args: { p_date: string }; Returns: string };
       update_session: {
         Args: {
@@ -1112,18 +1631,34 @@ export type Database = {
         };
         Returns: undefined;
       };
+      verify_points_statement: {
+        Args: { p_id: string };
+        Returns: {
+          entry_count: number;
+          generated_at: string;
+          lifetime_total: number;
+          member_name: string;
+          signed_by: string;
+          term_name: string;
+          term_total: number;
+        }[];
+      };
     };
     Enums: {
       attendance_method: "qr" | "manual";
       attendance_status: "present" | "late" | "excused" | "absent";
+      effort_level: "below" | "met" | "exceeded";
       ledger_source: "class" | "program" | "performance" | "bonus" | "manual" | "reversal";
       member_status: "pending" | "active" | "alumni" | "suspended";
+      performance_part: "lead" | "performer" | "reserve" | "crew";
+      performance_type: "rasmi" | "pertandingan" | "demonstrasi" | "kebudayaan";
       permission_level: "viewer" | "member" | "trainer" | "exco" | "exco_admin" | "super_admin";
       point_source: "class" | "program" | "performance" | "bonus";
       post_audience: "all" | "exco" | "program";
       post_category: "latihan" | "program" | "persembahan" | "makluman" | "pencapaian";
       post_status: "draft" | "scheduled" | "published";
       reaction_type: "like" | "love" | "salute" | "fire";
+      review_status: "planning" | "active" | "submitted" | "approved" | "rejected";
       session_kind: "regular" | "extra";
       session_status: "scheduled" | "open" | "closed" | "cancelled";
     };
@@ -1249,14 +1784,18 @@ export const Constants = {
     Enums: {
       attendance_method: ["qr", "manual"],
       attendance_status: ["present", "late", "excused", "absent"],
+      effort_level: ["below", "met", "exceeded"],
       ledger_source: ["class", "program", "performance", "bonus", "manual", "reversal"],
       member_status: ["pending", "active", "alumni", "suspended"],
+      performance_part: ["lead", "performer", "reserve", "crew"],
+      performance_type: ["rasmi", "pertandingan", "demonstrasi", "kebudayaan"],
       permission_level: ["viewer", "member", "trainer", "exco", "exco_admin", "super_admin"],
       point_source: ["class", "program", "performance", "bonus"],
       post_audience: ["all", "exco", "program"],
       post_category: ["latihan", "program", "persembahan", "makluman", "pencapaian"],
       post_status: ["draft", "scheduled", "published"],
       reaction_type: ["like", "love", "salute", "fire"],
+      review_status: ["planning", "active", "submitted", "approved", "rejected"],
       session_kind: ["regular", "extra"],
       session_status: ["scheduled", "open", "closed", "cancelled"],
     },
