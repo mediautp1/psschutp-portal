@@ -187,6 +187,21 @@ needed)._
     It asks for the database password from step 3. Claude uses this to push database
     migrations (`npm run db:push`).
 
+11. [ ] **Push notifications (Phase 3).** In **Vercel → Settings → Environment
+        Variables** add these three, copying each value from your `.env.local` (never
+        paste them in chat), then **Deployments → ⋯ → Redeploy**:
+
+    | Name                           | Value                                 |
+    | ------------------------------ | ------------------------------------- |
+    | `NEXT_PUBLIC_VAPID_PUBLIC_KEY` | from `.env.local`                     |
+    | `VAPID_PRIVATE_KEY`            | from `.env.local` (secret)            |
+    | `PUSH_DISPATCH_SECRET`         | from `.env.local` (secret)            |
+    | `NEXT_PUBLIC_SITE_URL`         | `https://psschutp.vercel.app` (check) |
+
+    The database also needs `site_url` and `push_dispatch_secret` in **Supabase →
+    Project Settings → Vault**. Claude set these up; if you ever change
+    `PUSH_DISPATCH_SECRET`, update the Vault secret to the same value.
+
 > Free projects **pause after 7 days without traffic**. A GitHub Action
 > (`keepalive.yml`, Phase 5) pings it every 3 days to prevent that.
 

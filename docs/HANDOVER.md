@@ -22,6 +22,10 @@ committee. Never create club services on a personal account.
 - **Production values** live in Vercel → Project → Settings → Environment Variables,
   and in Supabase → Authentication → Providers.
 - **Master copy:** _(decide: e.g. a password manager vault shared by Tech Lead + Setiausaha)._
+- **Supabase Vault** (Project Settings → Vault) holds `site_url` and
+  `push_dispatch_secret`; the second must equal `PUSH_DISPATCH_SECRET` in Vercel.
+- Changing the VAPID keys signs everyone out of notifications: members must turn
+  them on again on the Profile page. Only change them if the private key leaks.
 - Never in the repo, chat groups or screenshots.
 
 ## Things that expire (put them in the club calendar)
@@ -32,10 +36,12 @@ committee. Never create club services on a personal account.
 
 ## Scheduled jobs (Supabase pg_cron)
 
-| Job                       | When            | What it does                                                                  |
-| ------------------------- | --------------- | ----------------------------------------------------------------------------- |
-| `generate-class-sessions` | Daily 00:05 MYT | Creates class sessions 14 days ahead from Settings (class days, times, venue) |
-| `auto-close-sessions`     | Every 5 minutes | Closes open sessions after their end time and marks non-attenders absent      |
+| Job                       | When            | What it does                                                                    |
+| ------------------------- | --------------- | ------------------------------------------------------------------------------- |
+| `generate-class-sessions` | Daily 00:05 MYT | Creates class sessions 14 days ahead from Settings (class days, times, venue)   |
+| `auto-close-sessions`     | Every 5 minutes | Closes open sessions after their end time and marks non-attenders absent        |
+| `publish-scheduled-posts` | Every 5 minutes | Publishes announcements whose scheduled time has come                           |
+| `request-push-dispatch`   | Every minute    | If notifications are waiting, asks the site (`/api/push/dispatch`) to send them |
 
 See them in Supabase → Integrations → Cron (or `select * from cron.job`).
 

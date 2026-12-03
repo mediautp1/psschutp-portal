@@ -211,3 +211,71 @@ Postgres lets everyone execute new functions by default. Migration
 `20261204000200` removes that for the `public` schema (also for future functions);
 `authenticated` and `service_role` get explicit grants. New functions meant for the
 app must be granted to `authenticated` in their migration.
+
+## D-028 Feed paging without React Query (2026-12-05)
+
+The spec allows `@tanstack/react-query` for the feed. The first page is rendered on the
+server and further pages (20 at a time) come from a server action when the end of the
+list scrolls into view. That's enough without another library; reactions update
+optimistically in the card itself.
+
+## D-029 Photos use plain `<img>` with signed URLs (2026-12-05)
+
+Post photos and avatars live in private buckets and are shown with signed URLs (valid
+1 hour). We don't use `next/image`: Supabase image resizing is a paid feature, Vercel's
+free image optimisation has a monthly quota, and photos are already compressed to WebP
+(≤ 1600 px, ~250 KB) in the browser. Width/height are stored to avoid layout jumps.
+
+## D-030 PWA without a plugin (2026-12-05)
+
+Following the Next.js 16 PWA guide: `app/manifest.ts`, a small `public/sw.js` that only
+shows push notifications (no offline caching: the portal needs the internet anyway),
+and icons drawn from `public/logo.svg` by `app/pwa-icon/[size]` (so a new logo updates
+them). Serwist was not needed. iPhone users must "Add to Home Screen" before they can
+turn notifications on (Apple's rule, iOS 16.4+).
+
+## D-031 How push notifications are sent (2026-12-05)
+
+1. When a post is first published, a trigger adds it to `notification_outbox`.
+2. Publishing from the composer sends at once (`after()` → `lib/push.ts`).
+3. As a backup, and for scheduled posts, pg_cron runs `request_push_dispatch()` every
+   minute; if anything is waiting it calls `POST /api/push/dispatch` through `pg_net`
+   with a shared secret (Vercel `PUSH_DISPATCH_SECRET` = Vault `push_dispatch_secret`).
+4. The site sends to everyone allowed to see the post (not the author) and deletes
+   subscriptions the browser has dropped. Each post is sent once (claimed first).
+
+The VAPID "subject" is the site address, so no personal email is shared with push
+services.
+
+## D-032 No announcement email for now (2026-12-05)
+
+Chosen by the club: push notifications only. Resend's free plan can't email members
+without a verified domain. Email can be added later (club Gmail SMTP or a UTP
+subdomain) without changing the feed.
+
+## D-033 Feed permissions (2026-12-05)
+
+- Write announcements: exco and above (Project Directors for their own programme come
+  with programmes in Phase 4). Authors edit their own; exco_admin edits, pins, hides
+  and deletes any.
+- Audience "exco" is visible to exco and above (not trainers). "program" posts are
+  exco-only until Phase 4.
+- Viewers (advisors) read but don't react or comment (spec: viewers write nothing).
+- A comment can be hidden by its writer, the post's author, or any exco.
+- At most 10 photos per post, 5 comments per minute per member.
+
+## D-034 Functions are closed by default, with an allow-list test (2026-12-05)
+
+D-027 wasn't enough: a per-schema `ALTER DEFAULT PRIVILEGES` can't remove Postgres's
+built-in "everyone may execute" default, and Supabase also grants new functions to
+signed-in users. Phase 3's internal `push_recipients` was briefly callable by members
+(caught by the tests before any real data existed). Now the global default is closed,
+and `supabase/tests/security_functions.sql` lists exactly which functions signed-in
+users may call. A new app-facing function needs a GRANT in its migration **and** an
+entry in that list.
+
+## D-035 Start the dev server from `C:\` on Windows (2026-12-05)
+
+Like Vitest (D-020), `next dev` misbehaves when started from a lower-case `c:\…` path:
+pages kept reloading in a loop. Start it from a terminal whose path begins with `C:\`
+(e.g. PowerShell `Set-Location C:\Users\…\psschutp-portal; npm run dev`).
