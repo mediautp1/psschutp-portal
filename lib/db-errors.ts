@@ -23,3 +23,26 @@ export function errorKey(error: { code?: string } | null | undefined): ErrorKey 
 }
 
 export type ActionResult = { ok: true } | { ok: false; error: string };
+
+// Named errors raised by our database functions (raise exception '<name>').
+// Each has a message under "Errors" in messages/*.json.
+const KNOWN_DB_ERRORS = new Set([
+  "program_locked",
+  "director_row_locked",
+  "invalid_role",
+  "member_not_active",
+  "not_editable",
+  "not_submitted",
+  "not_approved",
+  "cannot_approve_own",
+  "no_participants",
+  "performance_locked",
+  "reason_required",
+  "too_many_photos",
+]);
+
+/** Like errorKey, but keeps our own named database errors. */
+export function dbErrorKey(error: { code?: string; message?: string } | null | undefined): string {
+  if (error?.message && KNOWN_DB_ERRORS.has(error.message)) return error.message;
+  return errorKey(error);
+}
